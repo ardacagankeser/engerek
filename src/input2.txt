@@ -1,0 +1,5 @@
+tanım sayı = 0
+
+için(sayı = 0, sayı < 5, sayı = sayı + 1)
+	sayı = sayı * 2
+son

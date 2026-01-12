@@ -1,0 +1,316 @@
+package engerek;
+
+import java.io.*;
+
+public class LexicalAnalyzer {
+    // Token codes
+    public static final int INT_LIT = 10;
+    public static final int IDENT = 11;
+    public static final int KEYWORD = 12;
+    public static final int ASSIGN_OP = 20;
+    public static final int ADD_OP = 21;
+    public static final int SUB_OP = 22;
+    public static final int MULT_OP = 23;
+    public static final int DIV_OP = 24;
+    public static final int LEFT_PAREN = 25;
+    public static final int RIGHT_PAREN = 26;
+    public static final int COMMA = 27;
+    public static final int EQ = 28; // ==
+    public static final int NEQ = 29; // !=
+    public static final int LT = 30; // <
+    public static final int GT = 31; // >
+    public static final int LTE = 32; // <=
+    public static final int GTE = 33; // >=
+    public static final int PRINT = 34; // print keyword
+    public static final int EOF = -1;
+
+    // Keyword codes
+    public static final int EGER = 101;
+    public static final int AKSI_HALDE_EGER = 102;
+    public static final int ISE = 103;
+    public static final int DEGILSE = 104;
+    public static final int TANIM = 105;
+    public static final int ICIN = 106;
+    public static final int IKEN = 107;
+    public static final int SON = 108;
+
+    // Character classes
+    private static final int LETTER = 0;
+    private static final int DIGIT = 1;
+    private static final int UNKNOWN = 99;
+
+    private int charClass;
+    private char[] lexeme = new char[100];
+    private char nextChar;
+    private int lexLen;
+    private int nextToken;
+    private PushbackReader reader;
+    private boolean eofPrinted = false; // Flag to track EOF printing
+
+    // Constructor
+    public LexicalAnalyzer(String filePath) throws IOException {
+        try {
+            reader = new PushbackReader(new FileReader(filePath));
+            getChar();
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + filePath);
+            throw e; // Rethrow the exception
+        }
+    }
+
+    // Add character to lexeme
+    private void addChar() {
+        if (lexLen <= 98) {
+            lexeme[lexLen++] = nextChar;
+            lexeme[lexLen] = 0;
+        } else {
+            System.out.println("Error - lexeme is too long");
+        }
+    }
+
+    // Get the next character of input and determine its character class
+    private void getChar() throws IOException {
+        int i = reader.read();
+        if (i != -1) {
+            nextChar = (char) i;
+            if (Character.isLetter(nextChar))
+                charClass = LETTER;
+            else if (Character.isDigit(nextChar))
+                charClass = DIGIT;
+            else
+                charClass = UNKNOWN;
+        } else {
+            charClass = -1; // EOF
+        }
+    }
+
+    // Call getChar until it returns a non-whitespace character
+    private void getNonBlank() throws IOException {
+        while (Character.isWhitespace(nextChar)) {
+            getChar();
+        }
+    }
+
+    // Lexical analyzer for arithmetic expressions
+    public int lex() throws IOException {
+        lexLen = 0;
+        getNonBlank();
+
+        switch (charClass) {
+            // Parse identifiers and keywords
+            case LETTER:
+                addChar();
+                getChar();
+                while (charClass == LETTER || charClass == DIGIT) {
+                    addChar();
+                    getChar();
+                }
+                String lexemeStr = new String(lexeme, 0, lexLen).trim(); // Trim to remove trailing null characters
+                nextToken = identifyKeywordOrIdentifier(lexemeStr);
+                break;
+            // Parse integer literals
+            case DIGIT:
+                addChar();
+                getChar();
+                while (charClass == DIGIT) {
+                    addChar();
+                    getChar();
+                }
+                nextToken = INT_LIT;
+                break;
+            // Parentheses and operators
+            case UNKNOWN:
+                // Check if the character is a part of a multi-word keyword
+                if (nextChar == ' ' || nextChar == '\t' || nextChar == '\n') {
+                    while (nextChar == ' ' || nextChar == '\t' || nextChar == '\n') {
+                        addChar();
+                        getChar();
+                    }
+                    String multiWordLexemeStr = new String(lexeme, 0, lexLen).trim(); // Trim to remove trailing null characters
+                    nextToken = identifyKeywordOrIdentifier(multiWordLexemeStr);
+                } else {
+                    lookup(nextChar);
+                    getChar();
+                }
+                break;
+            // EOF
+            case -1:
+                nextToken = EOF; // EOF
+                break;
+        } // End of switch
+
+        if (nextToken != EOF)
+            System.out.println("Next token is: " + nextToken + ", Next lexeme is " + new String(lexeme, 0, lexLen).trim());
+        else if (!eofPrinted) {
+            System.out.println("Next token is: -1, Next lexeme is EOF");
+            eofPrinted = true;
+        }
+
+        return nextToken;
+    }
+
+
+
+    // Lookup operators and parentheses and return the token
+    private int lookup(char ch) throws IOException {
+        switch (ch) {
+            case '(':
+                addChar();
+                nextToken = LEFT_PAREN;
+                break;
+            case ')':
+                addChar();
+                nextToken = RIGHT_PAREN;
+                break;
+            case '+':
+                addChar();
+                nextToken = ADD_OP;
+                break;
+            case '-':
+                addChar();
+                nextToken = SUB_OP;
+                break;
+            case '*':
+                addChar();
+                nextToken = MULT_OP;
+                break;
+            case '/':
+                addChar();
+                nextToken = DIV_OP;
+                break;
+            case '=':
+                addChar();
+                getChar();
+                if (nextChar == '=') {
+                    addChar();
+                    nextToken = EQ;
+                } else {
+                    reader.unread(nextChar);
+                    nextToken = ASSIGN_OP;
+                }
+                break;
+            case '!':
+                addChar();
+                getChar();
+                if (nextChar == '=') {
+                    addChar();
+                    nextToken = NEQ;
+                } else {
+                    reader.unread(nextChar);
+                    nextToken = UNKNOWN;
+                }
+                break;
+            case '<':
+                addChar();
+                getChar();
+                if (nextChar == '=') {
+                    addChar();
+                    nextToken = LTE;
+                } else {
+                    reader.unread(nextChar);
+                    nextToken = LT;
+                }
+                break;
+            case '>':
+                addChar();
+                getChar();
+                if (nextChar == '=') {
+                    addChar();
+                    nextToken = GTE;
+                } else {
+                    reader.unread(nextChar);
+                    nextToken = GT;
+                }
+                break;
+            case ',':
+                addChar();
+                nextToken = COMMA;
+                break;
+            default:
+                addChar();
+                nextToken = UNKNOWN;
+                break;
+        }
+        return nextToken;
+    }
+
+    // Identify if lexeme is a keyword or identifier
+    private int identifyKeywordOrIdentifier(String lexeme) {
+        switch (lexeme) {
+            case "eğer":
+                return EGER;
+            case "aksihaldeeğer":
+                return AKSI_HALDE_EGER;
+            case "ise":
+                return ISE;
+            case "değilse":
+                return DEGILSE;
+            case "tanım":
+                return TANIM;
+            case "için":
+                return ICIN;
+            case "iken":
+                return IKEN;
+            case "son":
+                return SON;
+            case "yazdır":
+                return PRINT;
+            default:
+                return IDENT;
+        }
+    }
+
+    // Getters and setters
+
+    public int getCharClass() {
+        return charClass;
+    }
+
+    public void setCharClass(int charClass) {
+        this.charClass = charClass;
+    }
+
+    public char[] getLexeme() {
+        return lexeme;
+    }
+
+    public void setLexeme(char[] lexeme) {
+        this.lexeme = lexeme;
+    }
+
+    public char getNextChar() {
+        return nextChar;
+    }
+
+    public void setNextChar(char nextChar) {
+        this.nextChar = nextChar;
+    }
+
+    public int getLexLen() {
+        return lexLen;
+    }
+
+    public void setLexLen(int lexLen) {
+        this.lexLen = lexLen;
+    }
+
+    public int getNextToken() {
+        if (nextToken == EOF && !eofPrinted) {
+            eofPrinted = true;
+            return EOF;
+        }
+        return nextToken;
+    }
+
+    public void setNextToken(int nextToken) {
+        this.nextToken = nextToken;
+    }
+
+    public PushbackReader getReader() {
+        return reader;
+    }
+
+    public void setReader(PushbackReader reader) {
+        this.reader = reader;
+    }
+}
