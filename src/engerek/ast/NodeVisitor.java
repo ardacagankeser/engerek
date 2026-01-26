@@ -22,4 +22,6 @@ public interface NodeVisitor<T> {
     T visit(engerek.ast.expressions.BinaryOpNode node);
 
     T visit(engerek.ast.statements.VarDeclNode node);
+
+    T visit(engerek.ast.statements.AssignmentNode node);
 }

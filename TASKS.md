@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 11
+**Completed:** 12
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 19
+**Pending:** 18
 
 ---
 
@@ -585,20 +585,20 @@ Create AssignmentNode class for variable assignment.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] Class extends Node
-- [ ] Package is `engerek.ast.statements`
-- [ ] Fields are private, getters public
-- [ ] Constructor initializes both fields
-- [ ] Follows STYLEGUIDE.md
-- [ ] Class name matches DOMAIN.md
+- [x] Build passes without errors
+- [x] Class extends Node
+- [x] Package is `engerek.ast.statements`
+- [x] Fields are private, getters public
+- [x] Constructor initializes both fields
+- [x] Follows STYLEGUIDE.md
+- [x] Class name matches DOMAIN.md
 
 ### Dependencies
 - Requires: T-004
 - Blocks: T-015
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1614,10 +1614,10 @@ COMPLETED
 **Total Tasks:** 30
 
 **By Status:**
-- PENDING: 19
+- PENDING: 18
 - IN_PROGRESS: 0
 - BLOCKED: 0
-- COMPLETED: 11
+- COMPLETED: 12
 
 **By Layer:**
 - Language Processing: 15 tasks (T-001 to T-015)
