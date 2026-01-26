@@ -26,4 +26,6 @@ public interface NodeVisitor<T> {
     T visit(engerek.ast.statements.AssignmentNode node);
 
     T visit(engerek.ast.statements.PrintNode node);
+
+    T visit(engerek.ast.statements.IfNode node);
 }

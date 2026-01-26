@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 13
+**Completed:** 14
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 17
+**Pending:** 16
 
 ---
 
@@ -690,20 +690,20 @@ Create IfNode class for conditional statements.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] Class extends Node
-- [ ] Package is `engerek.ast.statements`
-- [ ] All fields private, getters public
-- [ ] Constructor allows null elseBody
-- [ ] Follows STYLEGUIDE.md
-- [ ] Class name matches DOMAIN.md
+- [x] Build passes without errors
+- [x] Class extends Node
+- [x] Package is `engerek.ast.statements`
+- [x] All fields private, getters public
+- [x] Constructor allows null elseBody
+- [x] Follows STYLEGUIDE.md
+- [x] Class name matches DOMAIN.md
 
 ### Dependencies
 - Requires: T-004
 - Blocks: T-015
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1614,10 +1614,10 @@ COMPLETED
 **Total Tasks:** 30
 
 **By Status:**
-- PENDING: 17
+- PENDING: 16
 - IN_PROGRESS: 0
 - BLOCKED: 0
-- COMPLETED: 13
+- COMPLETED: 14
 
 **By Layer:**
 - Language Processing: 15 tasks (T-001 to T-015)
