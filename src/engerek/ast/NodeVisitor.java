@@ -1,0 +1,13 @@
+package engerek.ast;
+
+/**
+ * Minimal visitor interface placeholder for AST nodes.
+ * This is a temporary stub to allow Node.java to compile.
+ * 
+ * IMPORTANT: Task T-016 will:
+ * - Move this to engerek.interpreter package
+ * - Add visit methods for all node types
+ */
+public interface NodeVisitor<T> {
+    // Visit methods will be added in T-016
+}

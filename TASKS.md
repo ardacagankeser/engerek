@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 4
+**Completed:** 5
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 26
+**Pending:** 25
 
 ---
 
@@ -153,14 +153,14 @@ Add string literal parsing logic to LexicalAnalyzer.lex() method.
 - [x] Revertable independently (no dependencies)
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] No new warnings introduced
-- [ ] Follows STYLEGUIDE.md
-- [ ] Error message in Turkish
-- [ ] Input `"merhaba"` → STRING_LIT
-- [ ] Input `"test\\"quote\\""` → STRING_LIT with escapes
-- [ ] Input `"unclosed` → throws error
-- [ ] Existing token types still work (no regression)
+- [x] Build passes without errors
+- [x] No new warnings introduced
+- [x] Follows STYLEGUIDE.md
+- [x] Error message in Turkish
+- [x] Input `"merhaba"` → STRING_LIT
+- [x] Input `"test\\"quote\\""` → STRING_LIT with escapes
+- [x] Input `"unclosed` → throws error
+- [x] Existing token types still work (no regression)
 
 ### Dependencies
 - Requires: T-001
@@ -207,19 +207,19 @@ Create Node base class for AST.
 - [x] Revertable independently (no implementations yet)
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] Class is public and abstract
-- [ ] Package is `engerek.ast`
-- [ ] accept() method is abstract
-- [ ] Follows STYLEGUIDE.md class structure
-- [ ] Class name matches DOMAIN.md
+- [x] Build passes without errors
+- [x] Class is public and abstract
+- [x] Package is `engerek.ast`
+- [x] accept() method is abstract
+- [x] Follows STYLEGUIDE.md class structure
+- [x] Class name matches DOMAIN.md
 
 ### Dependencies
 - Requires: (none)
 - Blocks: T-005, T-007, T-011
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1614,10 +1614,10 @@ COMPLETED
 **Total Tasks:** 30
 
 **By Status:**
-- PENDING: 26
+- PENDING: 25
 - IN_PROGRESS: 0
 - BLOCKED: 0
-- COMPLETED: 4
+- COMPLETED: 5
 
 **By Layer:**
 - Language Processing: 15 tasks (T-001 to T-015)
