@@ -16,4 +16,6 @@ public interface NodeVisitor<T> {
     T visit(engerek.ast.expressions.NumberNode node);
 
     T visit(engerek.ast.expressions.StringNode node);
+
+    T visit(engerek.ast.expressions.IdentifierNode node);
 }

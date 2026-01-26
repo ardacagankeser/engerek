@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 8
+**Completed:** 9
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 22
+**Pending:** 21
 
 ---
 
@@ -426,20 +426,20 @@ Create IdentifierNode class for variable references.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] Class extends Node
-- [ ] Package is `engerek.ast.expressions`
-- [ ] Field is private, getter is public
-- [ ] Constructor initializes name
-- [ ] Follows STYLEGUIDE.md
-- [ ] Class name matches DOMAIN.md
+- [x] Build passes without errors
+- [x] Class extends Node
+- [x] Package is `engerek.ast.expressions`
+- [x] Field is private, getter is public
+- [x] Constructor initializes name
+- [x] Follows STYLEGUIDE.md
+- [x] Class name matches DOMAIN.md
 
 ### Dependencies
 - Requires: T-004
 - Blocks: T-015
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1614,10 +1614,10 @@ COMPLETED
 **Total Tasks:** 30
 
 **By Status:**
-- PENDING: 22
+- PENDING: 21
 - IN_PROGRESS: 0
 - BLOCKED: 0
-- COMPLETED: 8
+- COMPLETED: 9
 
 **By Layer:**
 - Language Processing: 15 tasks (T-001 to T-015)
