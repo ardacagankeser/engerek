@@ -28,4 +28,8 @@ public interface NodeVisitor<T> {
     T visit(engerek.ast.statements.PrintNode node);
 
     T visit(engerek.ast.statements.IfNode node);
+
+    T visit(engerek.ast.statements.WhileNode node);
+
+    T visit(engerek.ast.statements.ForNode node);
 }

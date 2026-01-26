@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 14
+**Completed:** 15
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 16
+**Pending:** 15
 
 ---
 
@@ -744,21 +744,21 @@ Create WhileNode and ForNode classes for loops.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] Both classes extend Node
-- [ ] Package is `engerek.ast.statements`
-- [ ] All fields private, getters public
-- [ ] WhileNode has condition and body
-- [ ] ForNode has init, condition, update, body
-- [ ] Follows STYLEGUIDE.md
-- [ ] Class names match DOMAIN.md
+- [x] Build passes without errors
+- [x] Both classes extend Node
+- [x] Package is `engerek.ast.statements`
+- [x] All fields private, getters public
+- [x] WhileNode has condition and body
+- [x] ForNode has init, condition, update, body
+- [x] Follows STYLEGUIDE.md
+- [x] Class names match DOMAIN.md
 
 ### Dependencies
 - Requires: T-004
 - Blocks: T-015
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1614,10 +1614,10 @@ COMPLETED
 **Total Tasks:** 30
 
 **By Status:**
-- PENDING: 16
+- PENDING: 15
 - IN_PROGRESS: 0
 - BLOCKED: 0
-- COMPLETED: 14
+- COMPLETED: 15
 
 **By Layer:**
 - Language Processing: 15 tasks (T-001 to T-015)
