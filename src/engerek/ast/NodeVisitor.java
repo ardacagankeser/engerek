@@ -18,4 +18,6 @@ public interface NodeVisitor<T> {
     T visit(engerek.ast.expressions.StringNode node);
 
     T visit(engerek.ast.expressions.IdentifierNode node);
+
+    T visit(engerek.ast.expressions.BinaryOpNode node);
 }
