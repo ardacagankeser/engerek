@@ -10,4 +10,6 @@ package engerek.ast;
  */
 public interface NodeVisitor<T> {
     // Visit methods will be added in T-016
+    // Temporary stubs added as nodes are created to allow compilation
+    T visit(ProgramNode node);
 }
