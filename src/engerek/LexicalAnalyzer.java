@@ -7,6 +7,8 @@ public class LexicalAnalyzer {
     public static final int INT_LIT = 10;
     public static final int IDENT = 11;
     public static final int KEYWORD = 12;
+    public static final int FLOAT_LIT = 13; // Float literal (e.g., 3.14)
+    public static final int STRING_LIT = 14; // String literal (e.g., "merhaba")
     public static final int ASSIGN_OP = 20;
     public static final int ADD_OP = 21;
     public static final int SUB_OP = 22;
@@ -126,7 +128,8 @@ public class LexicalAnalyzer {
                         addChar();
                         getChar();
                     }
-                    String multiWordLexemeStr = new String(lexeme, 0, lexLen).trim(); // Trim to remove trailing null characters
+                    String multiWordLexemeStr = new String(lexeme, 0, lexLen).trim(); // Trim to remove trailing null
+                                                                                      // characters
                     nextToken = identifyKeywordOrIdentifier(multiWordLexemeStr);
                 } else {
                     lookup(nextChar);
@@ -140,7 +143,8 @@ public class LexicalAnalyzer {
         } // End of switch
 
         if (nextToken != EOF)
-            System.out.println("Next token is: " + nextToken + ", Next lexeme is " + new String(lexeme, 0, lexLen).trim());
+            System.out.println(
+                    "Next token is: " + nextToken + ", Next lexeme is " + new String(lexeme, 0, lexLen).trim());
         else if (!eofPrinted) {
             System.out.println("Next token is: -1, Next lexeme is EOF");
             eofPrinted = true;
@@ -148,8 +152,6 @@ public class LexicalAnalyzer {
 
         return nextToken;
     }
-
-
 
     // Lookup operators and parentheses and return the token
     private int lookup(char ch) throws IOException {

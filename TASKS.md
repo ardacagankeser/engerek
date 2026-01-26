@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 0
+**Completed:** 2
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 30
+**Pending:** 28
 
 ---
 
@@ -44,20 +44,20 @@ Add FLOAT_LIT and STRING_LIT token type constants to LexicalAnalyzer.
 - [x] Revertable independently (no parsing logic depends on these yet)
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] No new warnings introduced
-- [ ] Constants use UPPER_SNAKE_CASE per STYLEGUIDE.md
-- [ ] Constant names match DOMAIN.md entries (FLOAT_LIT, STRING_LIT)
-- [ ] FLOAT_LIT has value 13
-- [ ] STRING_LIT has value 14
-- [ ] Constants have descriptive comments
+- [x] Build passes without errors
+- [x] No new warnings introduced
+- [x] Constants use UPPER_SNAKE_CASE per STYLEGUIDE.md
+- [x] Constant names match DOMAIN.md entries (FLOAT_LIT, STRING_LIT)
+- [x] FLOAT_LIT has value 13
+- [x] STRING_LIT has value 14
+- [x] Constants have descriptive comments
 
 ### Dependencies
 - Requires: (none)
 - Blocks: T-002, T-003
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1594,11 +1594,11 @@ Update .gitignore to exclude compiled files.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] .gitignore contains *.class
-- [ ] .gitignore contains out/
-- [ ] .gitignore contains IDE folders
-- [ ] Existing entries preserved
-- [ ] Follows STYLEGUIDE.md format
+- [x] .gitignore contains *.class
+- [x] .gitignore contains out/
+- [x] .gitignore contains IDE folders
+- [x] Existing entries preserved
+- [x] Follows STYLEGUIDE.md format
 
 ### Dependencies
 - Requires: (none)
@@ -1614,10 +1614,10 @@ COMPLETED
 **Total Tasks:** 30
 
 **By Status:**
-- PENDING: 29
+- PENDING: 28
 - IN_PROGRESS: 0
 - BLOCKED: 0
-- COMPLETED: 1
+- COMPLETED: 2
 
 **By Layer:**
 - Language Processing: 15 tasks (T-001 to T-015)
