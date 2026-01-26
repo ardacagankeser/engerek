@@ -110,7 +110,7 @@ public class LexicalAnalyzer {
                 String lexemeStr = new String(lexeme, 0, lexLen).trim(); // Trim to remove trailing null characters
                 nextToken = identifyKeywordOrIdentifier(lexemeStr);
                 break;
-            // Parse integer literals
+            // Parse integer and float literals
             case DIGIT:
                 addChar();
                 getChar();
@@ -118,7 +118,21 @@ public class LexicalAnalyzer {
                     addChar();
                     getChar();
                 }
-                nextToken = INT_LIT;
+                // Check for decimal point (float literal)
+                if (nextChar == '.') {
+                    addChar();
+                    getChar();
+                    if (charClass != DIGIT) {
+                        throw new RuntimeException("Hata: Ondalık sayı formatı geçersiz");
+                    }
+                    while (charClass == DIGIT) {
+                        addChar();
+                        getChar();
+                    }
+                    nextToken = FLOAT_LIT;
+                } else {
+                    nextToken = INT_LIT;
+                }
                 break;
             // Parentheses and operators
             case UNKNOWN:

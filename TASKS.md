@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 2
+**Completed:** 3
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 28
+**Pending:** 27
 
 ---
 
@@ -98,21 +98,21 @@ Add float literal parsing logic to LexicalAnalyzer.lex() method.
 - [x] Revertable independently (no other features depend on float)
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] No new warnings introduced
-- [ ] Follows STYLEGUIDE.md indentation (4 spaces)
-- [ ] Error message in Turkish
-- [ ] Input "3.14" → FLOAT_LIT
-- [ ] Input "0.5" → FLOAT_LIT
-- [ ] Input ".5" → throws error
-- [ ] Input "42" → INT_LIT (no regression)
+- [x] Build passes without errors
+- [x] No new warnings introduced
+- [x] Follows STYLEGUIDE.md indentation (4 spaces)
+- [x] Error message in Turkish
+- [x] Input "3.14" → FLOAT_LIT
+- [x] Input "0.5" → FLOAT_LIT
+- [x] Input ".5" → throws error
+- [x] Input "42" → INT_LIT (no regression)
 
 ### Dependencies
 - Requires: T-001
 - Blocks: T-008
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1614,10 +1614,10 @@ COMPLETED
 **Total Tasks:** 30
 
 **By Status:**
-- PENDING: 28
+- PENDING: 27
 - IN_PROGRESS: 0
 - BLOCKED: 0
-- COMPLETED: 2
+- COMPLETED: 3
 
 **By Layer:**
 - Language Processing: 15 tasks (T-001 to T-015)
