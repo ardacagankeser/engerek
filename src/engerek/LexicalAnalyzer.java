@@ -134,10 +134,28 @@ public class LexicalAnalyzer {
                     nextToken = INT_LIT;
                 }
                 break;
-            // Parentheses and operators
+            // Parse string literals and handle operators/parentheses
             case UNKNOWN:
-                // Check if the character is a part of a multi-word keyword
-                if (nextChar == ' ' || nextChar == '\t' || nextChar == '\n') {
+                if (nextChar == '"') {
+                    addChar();
+                    getChar();
+                    while (nextChar != '"' && charClass != -1) {
+                        if (nextChar == '\\') { // Escape sequence
+                            addChar();
+                            getChar();
+                        }
+                        addChar();
+                        getChar();
+                    }
+                    if (nextChar == '"') {
+                        addChar();
+                        nextToken = STRING_LIT;
+                        getChar();
+                    } else {
+                        throw new RuntimeException("Hata: Sonlandırılmamış metin sabiti");
+                    }
+                } else if (nextChar == ' ' || nextChar == '\t' || nextChar == '\n') {
+                    // Check if the character is a part of a multi-word keyword
                     while (nextChar == ' ' || nextChar == '\t' || nextChar == '\n') {
                         addChar();
                         getChar();
