@@ -52,6 +52,7 @@ Engerek is a **3-layer interpreted language system** with a JavaFX UI.
 - `src/engerek/ast/ProgramNode.java`
 - `src/engerek/ast/expressions/*.java`
 - `src/engerek/ast/statements/*.java`
+- `src/engerek/ast/NodeVisitor.java`
 
 ---
 
@@ -75,7 +76,6 @@ Engerek is a **3-layer interpreted language system** with a JavaFX UI.
 **Files:**
 - `src/engerek/interpreter/Interpreter.java`
 - `src/engerek/interpreter/Value.java`
-- `src/engerek/interpreter/NodeVisitor.java`
 
 ---
 
@@ -174,6 +174,7 @@ src/
     ├── ast/                      (Layer 1)
     │   ├── Node.java
     │   ├── ProgramNode.java
+    │   ├── NodeVisitor.java
     │   ├── expressions/
     │   │   ├── NumberNode.java
     │   │   ├── StringNode.java
@@ -189,7 +190,6 @@ src/
     ├── interpreter/              (Layer 2)
     │   ├── Interpreter.java
     │   ├── Value.java
-    │   └── NodeVisitor.java
     └── ui/                       (Layer 3)
         ├── MainWindow.java
         └── style.css

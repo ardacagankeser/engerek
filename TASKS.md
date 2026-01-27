@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 16
+**Completed:** 17
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 14
+**Pending:** 13
 
 ---
 
@@ -824,24 +824,24 @@ COMPLETED
 Create NodeVisitor interface for visitor pattern.
 
 ### Scope (DO NOT EXCEED)
-- Create `src/engerek/interpreter/NodeVisitor.java`
+- Create `src/engerek/ast/NodeVisitor.java`
 - Define as generic interface `NodeVisitor<T>`
 - Add visit methods for all node types (9 total)
-- Create interpreter package
+- Place in `engerek.ast` package (Layer 1)
 
 ### Explicitly Forbidden
 - Do NOT add implementation
 - Do NOT add execution logic
 
 ### Expected Output
-- File `NodeVisitor.java` in `interpreter` package
+- File `NodeVisitor.java` in `engerek.ast` package
 - Interface has visit methods for: NumberNode, StringNode, IdentifierNode, BinaryOpNode, VarDeclNode, AssignmentNode, PrintNode, IfNode, WhileNode, ForNode, ProgramNode
 
 ### Files Allowed to Change
 - (none)
 
 ### Files Allowed to Create
-- src/engerek/interpreter/NodeVisitor.java
+- src/engerek/ast/NodeVisitor.java
 
 ### Files Allowed to Delete
 - (none)
@@ -852,20 +852,20 @@ Create NodeVisitor interface for visitor pattern.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] Interface is public
-- [ ] Package is `engerek.interpreter`
-- [ ] Has 11 visit methods (one per node type)
-- [ ] All methods return type T
-- [ ] Follows STYLEGUIDE.md
-- [ ] Interface name matches DOMAIN.md
+- [x] Build passes without errors
+- [x] Interface is public
+- [x] Package is `engerek.ast`
+- [x] Has 11 visit methods (one per node type)
+- [x] All methods return type T
+- [x] Follows STYLEGUIDE.md
+- [x] Interface name matches DOMAIN.md
 
 ### Dependencies
 - Requires: T-005, T-006, T-007, T-008, T-009, T-010, T-011, T-012, T-013, T-014
 - Blocks: T-018
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 

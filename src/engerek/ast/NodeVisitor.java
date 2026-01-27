@@ -1,35 +1,36 @@
 package engerek.ast;
 
+import engerek.ast.expressions.BinaryOpNode;
+import engerek.ast.expressions.IdentifierNode;
+import engerek.ast.expressions.NumberNode;
+import engerek.ast.expressions.StringNode;
+import engerek.ast.statements.AssignmentNode;
+import engerek.ast.statements.ForNode;
+import engerek.ast.statements.IfNode;
+import engerek.ast.statements.PrintNode;
+import engerek.ast.statements.VarDeclNode;
+import engerek.ast.statements.WhileNode;
+
 /**
- * Minimal visitor interface placeholder for AST nodes.
- * This is a temporary stub to allow Node.java to compile.
+ * Visitor interface for the Abstract Syntax Tree.
+ * Implements the Visitor pattern to separate algorithms from the object structure.
  * 
- * IMPORTANT: Task T-016 will:
- * - Move this to engerek.interpreter package
- * - Add visit methods for all node types
+ * @param <T> The return type of the visit methods.
  */
 public interface NodeVisitor<T> {
-    // Visit methods will be added in T-016
-    // Temporary stubs added as nodes are created to allow compilation
     T visit(ProgramNode node);
-
-    T visit(engerek.ast.expressions.NumberNode node);
-
-    T visit(engerek.ast.expressions.StringNode node);
-
-    T visit(engerek.ast.expressions.IdentifierNode node);
-
-    T visit(engerek.ast.expressions.BinaryOpNode node);
-
-    T visit(engerek.ast.statements.VarDeclNode node);
-
-    T visit(engerek.ast.statements.AssignmentNode node);
-
-    T visit(engerek.ast.statements.PrintNode node);
-
-    T visit(engerek.ast.statements.IfNode node);
-
-    T visit(engerek.ast.statements.WhileNode node);
-
-    T visit(engerek.ast.statements.ForNode node);
+    
+    // Expressions
+    T visit(NumberNode node);
+    T visit(StringNode node);
+    T visit(IdentifierNode node);
+    T visit(BinaryOpNode node);
+    
+    // Statements
+    T visit(VarDeclNode node);
+    T visit(AssignmentNode node);
+    T visit(PrintNode node);
+    T visit(IfNode node);
+    T visit(WhileNode node);
+    T visit(ForNode node);
 }
