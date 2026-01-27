@@ -1,19 +1,15 @@
 package engerek;
 
-import java.io.IOException;
-
+/**
+ * Main entry point for the Engerek programming language.
+ * Engerek is a Turkish-syntax educational programming language.
+ */
 public class Engerek {
 
     public static void main(String[] args) {
-        try {
-            SyntaxAnalyzer parser = new SyntaxAnalyzer("src/input1.txt"); // Default input file
-            parser.parse();
-            System.out.println("Parsing completed successfully.");
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (RuntimeException e) {
-            System.err.println(e.getMessage());
-        }
+        // UI will be launched in T-025
+        System.out.println("Engerek - Türkçe Programlama Dili");
+        System.out.println("UI hazırlanıyor...");
     }
 
 }
