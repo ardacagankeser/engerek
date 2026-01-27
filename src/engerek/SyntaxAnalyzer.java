@@ -1,6 +1,22 @@
 package engerek;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import engerek.ast.Node;
+import engerek.ast.ProgramNode;
+import engerek.ast.expressions.BinaryOpNode;
+import engerek.ast.expressions.BinaryOpNode.Operator;
+import engerek.ast.expressions.IdentifierNode;
+import engerek.ast.expressions.NumberNode;
+import engerek.ast.expressions.StringNode;
+import engerek.ast.statements.AssignmentNode;
+import engerek.ast.statements.ForNode;
+import engerek.ast.statements.IfNode;
+import engerek.ast.statements.PrintNode;
+import engerek.ast.statements.VarDeclNode;
+import engerek.ast.statements.WhileNode;
 
 public class SyntaxAnalyzer {
 
@@ -12,188 +28,220 @@ public class SyntaxAnalyzer {
         nextToken = lexer.lex();
     }
 
-    public void parse() throws IOException {
-        program();
+    public ProgramNode parse() throws IOException {
+        ProgramNode programNode = program();
         if (nextToken != LexicalAnalyzer.EOF) {
             error("Unexpected token at the end of the program");
         }
+        return programNode;
     }
 
-    private void program() throws IOException {
+    private ProgramNode program() throws IOException {
+        List<Node> statements = new ArrayList<>();
         while (nextToken != LexicalAnalyzer.EOF) {
-            statement();
+            statements.add(statement());
         }
+        return new ProgramNode(statements);
     }
 
-    private void statement() throws IOException {
+    private Node statement() throws IOException {
         switch (nextToken) {
             case LexicalAnalyzer.EGER:
-                ifStatement();
-                break;
-            case LexicalAnalyzer.AKSI_HALDE_EGER:
-                alternativeIfStatement();
-                break;
+                return ifStatement();
             case LexicalAnalyzer.TANIM:
-                variableDeclaration();
-                break;
+                return variableDeclaration();
             case LexicalAnalyzer.IDENT:
-                assignment();
-                break;
+                return assignment();
             case LexicalAnalyzer.ICIN:
-                forStatement();
-                break;
+                return forStatement();
             case LexicalAnalyzer.IKEN:
-                whileStatement();
-                break;
+                return whileStatement();
             case LexicalAnalyzer.PRINT:
-                printStatement();
-                break;
+                return printStatement();
             default:
                 error("Invalid statement");
+                return null; // Unreachable
         }
     }
 
-    private void ifStatement() throws IOException {
-        System.out.println("If statement");
+    private IfNode ifStatement() throws IOException {
         match(LexicalAnalyzer.EGER);
         match(LexicalAnalyzer.LEFT_PAREN);
-        condition();
-        System.out.println("If clause condition");
+        Node condition = condition();
         match(LexicalAnalyzer.RIGHT_PAREN);
-        System.out.println("If clause");
         match(LexicalAnalyzer.ISE);
-        statement();
-        while (nextToken == LexicalAnalyzer.AKSI_HALDE_EGER || nextToken == LexicalAnalyzer.DEGILSE) {
-            if (nextToken == LexicalAnalyzer.AKSI_HALDE_EGER) {
-                match(LexicalAnalyzer.AKSI_HALDE_EGER);
-                match(LexicalAnalyzer.LEFT_PAREN);
-                condition();
-                System.out.println("Else if clause condition");
-                match(LexicalAnalyzer.RIGHT_PAREN);
-                System.out.println("Else if clause");
-                match(LexicalAnalyzer.ISE);
-                statement();
-            } else if (nextToken == LexicalAnalyzer.DEGILSE) {
-                System.out.println("Else clause");
-                match(LexicalAnalyzer.DEGILSE);
-                statement();
-                break;
-            }
-        }
-        System.out.println("End of if statement");
+
+        List<Node> thenBody = new ArrayList<>();
+        thenBody.add(statement());
+
+        List<Node> elseBody = parseElseChain();
+
         match(LexicalAnalyzer.SON);
+        return new IfNode(condition, thenBody, elseBody);
     }
 
-    private void alternativeIfStatement() throws IOException {
-        match(LexicalAnalyzer.AKSI_HALDE_EGER);
-        match(LexicalAnalyzer.LEFT_PAREN);
-        condition();
-        match(LexicalAnalyzer.RIGHT_PAREN);
-        match(LexicalAnalyzer.ISE);
-        System.out.println("Else if clause");
-        statement();
+    private List<Node> parseElseChain() throws IOException {
+        if (nextToken == LexicalAnalyzer.AKSI_HALDE_EGER) {
+            match(LexicalAnalyzer.AKSI_HALDE_EGER);
+            match(LexicalAnalyzer.LEFT_PAREN);
+            Node cond = condition();
+            match(LexicalAnalyzer.RIGHT_PAREN);
+            match(LexicalAnalyzer.ISE);
+
+            List<Node> body = new ArrayList<>();
+            body.add(statement());
+
+            List<Node> nextElse = parseElseChain();
+
+            List<Node> result = new ArrayList<>();
+            result.add(new IfNode(cond, body, nextElse));
+            return result;
+        } else if (nextToken == LexicalAnalyzer.DEGILSE) {
+            match(LexicalAnalyzer.DEGILSE);
+            List<Node> body = new ArrayList<>();
+            body.add(statement());
+            return body;
+        }
+        return null;
     }
 
-    private void variableDeclaration() throws IOException {
+    private VarDeclNode variableDeclaration() throws IOException {
         match(LexicalAnalyzer.TANIM);
+        String name = getCurrentLexeme();
         match(LexicalAnalyzer.IDENT);
         match(LexicalAnalyzer.ASSIGN_OP);
-        System.out.println("Variable declaration");
-        expression();
+        Node value = expression();
+        return new VarDeclNode(name, value);
     }
 
-    private void assignment() throws IOException {
+    private AssignmentNode assignment() throws IOException {
+        String name = getCurrentLexeme();
         match(LexicalAnalyzer.IDENT);
         match(LexicalAnalyzer.ASSIGN_OP);
-        expression();
-        System.out.println("Assignment");
+        Node value = expression();
+        return new AssignmentNode(name, value);
     }
 
-    private void forStatement() throws IOException {
-        System.out.println("For statement");
+    private ForNode forStatement() throws IOException {
         match(LexicalAnalyzer.ICIN);
         match(LexicalAnalyzer.LEFT_PAREN);
-        assignment();
+        AssignmentNode init = assignment();
         match(LexicalAnalyzer.COMMA);
-        condition();
+        Node cond = condition();
         match(LexicalAnalyzer.COMMA);
-        modification();
-        System.out.println("For statement assignment, condition and modification");
+        Node update = modification();
         match(LexicalAnalyzer.RIGHT_PAREN);
-        statement();
-        System.out.println("End of for statement");
+
+        List<Node> body = new ArrayList<>();
+        body.add(statement());
+
         match(LexicalAnalyzer.SON);
+        return new ForNode(init, cond, update, body);
     }
 
-    private void whileStatement() throws IOException {
-        System.out.println("While statement");
+    private WhileNode whileStatement() throws IOException {
         match(LexicalAnalyzer.IKEN);
         match(LexicalAnalyzer.LEFT_PAREN);
-        condition();
-        System.out.println("While statement condition");
+        Node cond = condition();
         match(LexicalAnalyzer.RIGHT_PAREN);
-        statement();
-        System.out.println("End of while statement");
+
+        List<Node> body = new ArrayList<>();
+        body.add(statement());
+
         match(LexicalAnalyzer.SON);
+        return new WhileNode(cond, body);
     }
 
-    private void printStatement() throws IOException {
+    private PrintNode printStatement() throws IOException {
         match(LexicalAnalyzer.PRINT);
         match(LexicalAnalyzer.LEFT_PAREN);
-        expression();
-        System.out.println("Print statement");
+        Node expr = expression();
         match(LexicalAnalyzer.RIGHT_PAREN);
+        return new PrintNode(expr);
     }
 
-    private void condition() throws IOException {
-        expression();
+    private Node condition() throws IOException {
+        Node left = expression();
+        Operator op = getRelationalOperator(nextToken);
         matchRelationalOperator();
-        expression();
-        System.out.println("Condition");
+        Node right = expression();
+        return new BinaryOpNode(left, op, right);
     }
 
-    private void expression() throws IOException {
-        term();
+    private Node expression() throws IOException {
+        Node left = term();
         while (nextToken == LexicalAnalyzer.ADD_OP || nextToken == LexicalAnalyzer.SUB_OP) {
+            Operator op = (nextToken == LexicalAnalyzer.ADD_OP) ? Operator.ADD : Operator.SUB;
             matchAdditiveOperator();
-            term();
+            Node right = term();
+            left = new BinaryOpNode(left, op, right);
         }
+        return left;
     }
 
-    private void term() throws IOException {
-        factor();
+    private Node term() throws IOException {
+        Node left = factor();
         while (nextToken == LexicalAnalyzer.MULT_OP || nextToken == LexicalAnalyzer.DIV_OP) {
+            Operator op = (nextToken == LexicalAnalyzer.MULT_OP) ? Operator.MULT : Operator.DIV;
             matchMultiplicativeOperator();
-            factor();
+            Node right = factor();
+            left = new BinaryOpNode(left, op, right);
         }
+        return left;
     }
 
-    private void factor() throws IOException {
-        if (nextToken == LexicalAnalyzer.IDENT || nextToken == LexicalAnalyzer.INT_LIT) {
-            match(nextToken);
+    private Node factor() throws IOException {
+        if (nextToken == LexicalAnalyzer.IDENT) {
+            String name = getCurrentLexeme();
+            match(LexicalAnalyzer.IDENT);
+            return new IdentifierNode(name);
+        } else if (nextToken == LexicalAnalyzer.INT_LIT) {
+            String val = getCurrentLexeme();
+            match(LexicalAnalyzer.INT_LIT);
+            return new NumberNode(Integer.parseInt(val));
+        } else if (nextToken == LexicalAnalyzer.FLOAT_LIT) {
+            String val = getCurrentLexeme();
+            match(LexicalAnalyzer.FLOAT_LIT);
+            return new NumberNode(Double.parseDouble(val));
+        } else if (nextToken == LexicalAnalyzer.STRING_LIT) {
+            String val = getCurrentLexeme();
+            match(LexicalAnalyzer.STRING_LIT);
+            // Remove quotes if they exist
+            if (val.length() >= 2 && val.startsWith("\"") && val.endsWith("\"")) {
+                val = val.substring(1, val.length() - 1);
+            }
+            return new StringNode(val);
         } else if (nextToken == LexicalAnalyzer.LEFT_PAREN) {
             match(LexicalAnalyzer.LEFT_PAREN);
-            expression();
+            Node expr = expression();
             match(LexicalAnalyzer.RIGHT_PAREN);
+            return expr;
         } else {
             error("Invalid factor");
+            return null;
         }
     }
 
-    private void modification() throws IOException {
+    private Node modification() throws IOException {
+        String target = getCurrentLexeme();
         match(LexicalAnalyzer.IDENT);
         match(LexicalAnalyzer.ASSIGN_OP);
+        String operand1 = getCurrentLexeme();
         match(LexicalAnalyzer.IDENT);
         match(LexicalAnalyzer.ADD_OP);
-        expression();
-        System.out.println("Modification");
+        Node right = expression();
+
+        Node left = new IdentifierNode(operand1);
+        Node value = new BinaryOpNode(left, Operator.ADD, right);
+
+        return new AssignmentNode(target, value);
     }
 
     private void match(int expectedToken) throws IOException {
         if (nextToken == expectedToken) {
             nextToken = lexer.lex();
         } else {
-            error("Unexpected token: " + nextToken);
+            error("Unexpected token: " + nextToken + " expected: " + expectedToken);
         }
     }
 
@@ -221,6 +269,30 @@ public class SyntaxAnalyzer {
         } else {
             error("Expected relational operator (<, >, ==, !=, <= or >=)");
         }
+    }
+
+    private Operator getRelationalOperator(int token) {
+        switch (token) {
+            case LexicalAnalyzer.EQ:
+                return Operator.EQ;
+            case LexicalAnalyzer.NEQ:
+                return Operator.NEQ;
+            case LexicalAnalyzer.LT:
+                return Operator.LT;
+            case LexicalAnalyzer.GT:
+                return Operator.GT;
+            case LexicalAnalyzer.LTE:
+                return Operator.LTE;
+            case LexicalAnalyzer.GTE:
+                return Operator.GTE;
+            default:
+                error("Expected relational operator");
+                return null;
+        }
+    }
+
+    private String getCurrentLexeme() {
+        return new String(lexer.getLexeme(), 0, lexer.getLexLen()).trim();
     }
 
     private void error(String message) {

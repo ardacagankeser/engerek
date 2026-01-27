@@ -48,11 +48,14 @@ Execute a specific task from TASKS.md.
 
 7. **Output Code**
    - Show all modified files
-   - Wait for user approval
+   - DO NOT wait for user approval
 
-8. **Update Status**
-   - Mark task.status = COMPLETED in TASKS.md
-   - Update dependent tasks to PENDING if unlocked
+8. **Update TASKS.md**
+   - Run the automation script to update status, checklist, and statistics:
+     ```
+     python .agent/scripts/update_task_status.py <Task-ID>
+     ```
+   - (Optional) Check key dependencies if any need manual unblocking (usually autohandled by availability logic).
 
 ---
 

@@ -102,8 +102,7 @@ THEN
      END
 9. AI: Propose commit message per git-policy.md
 10. AI: Output modified code
-11. User: Review and approve
-12. AI: Mark task as COMPLETED in TASKS.md
+11. AI: Update TASKS.md with the automation script
 ```
 
 ---
@@ -253,7 +252,7 @@ If ANY step fails:
 4. AI validates scope
 5. AI executes task
 6. AI proposes commit
-7. User approves
+7. AI updates TASKS.md
 8. Repeat for T-002
 ```
 

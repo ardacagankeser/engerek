@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-26
 **Total Tasks:** 30
-**Completed:** 15
+**Completed:** 16
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 15
+**Pending:** 14
 
 ---
 
@@ -800,21 +800,21 @@ Refactor SyntaxAnalyzer to build and return AST instead of printing.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] parse() returns ProgramNode
-- [ ] All statement methods return Node types
-- [ ] All expression methods return Node types
-- [ ] No System.out.println statements remain
-- [ ] Existing parsing logic unchanged (structure only)
-- [ ] Follows STYLEGUIDE.md
-- [ ] No layer violations (check ARCHITECTURE.md)
+- [x] Build passes without errors
+- [x] parse() returns ProgramNode
+- [x] All statement methods return Node types
+- [x] All expression methods return Node types
+- [x] No System.out.println statements remain
+- [x] Existing parsing logic unchanged (structure only)
+- [x] Follows STYLEGUIDE.md
+- [x] No layer violations (check ARCHITECTURE.md)
 
 ### Dependencies
 - Requires: T-005, T-006, T-007, T-008, T-009, T-010, T-011, T-012, T-013, T-014
 - Blocks: T-020
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
