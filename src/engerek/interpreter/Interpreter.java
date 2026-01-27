@@ -93,12 +93,21 @@ public class Interpreter implements NodeVisitor<Value> {
 
     @Override
     public Value visit(VarDeclNode node) {
-        return null;
+        String name = node.getName();
+        Value value = node.getValue().accept(this);
+        variables.put(name, value);
+        return value;
     }
 
     @Override
     public Value visit(AssignmentNode node) {
-        return null;
+        String name = node.getName();
+        if (!variables.containsKey(name)) {
+            throw new RuntimeException("Hata: '" + name + "' tanımlanmamış");
+        }
+        Value value = node.getValue().accept(this);
+        variables.put(name, value);
+        return value;
     }
 
     @Override
