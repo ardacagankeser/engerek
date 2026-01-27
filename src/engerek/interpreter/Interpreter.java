@@ -18,7 +18,6 @@ import engerek.ast.statements.WhileNode;
 
 public class Interpreter implements NodeVisitor<Value> {
 
-    @SuppressWarnings("unused")
     private Map<String, Value> variables;
     private StringBuilder output;
 
@@ -39,22 +38,57 @@ public class Interpreter implements NodeVisitor<Value> {
 
     @Override
     public Value visit(NumberNode node) {
-        return null;
+        if (node.isFloat()) {
+            return new Value((Double) node.getValue());
+        } else {
+            return new Value((Integer) node.getValue());
+        }
     }
 
     @Override
     public Value visit(StringNode node) {
-        return null;
+        return new Value(node.getValue());
     }
 
     @Override
     public Value visit(IdentifierNode node) {
-        return null;
+        String name = node.getName();
+        if (variables.containsKey(name)) {
+            return variables.get(name);
+        } else {
+            throw new RuntimeException("Hata: '" + name + "' tanımlanmamış");
+        }
     }
 
     @Override
     public Value visit(BinaryOpNode node) {
-        return null;
+        Value left = node.getLeft().accept(this);
+        Value right = node.getRight().accept(this);
+
+        switch (node.getOperator()) {
+            case ADD:
+                return left.add(right);
+            case SUB:
+                return left.subtract(right);
+            case MULT:
+                return left.multiply(right);
+            case DIV:
+                return left.divide(right);
+            case EQ:
+                return (left.compare(right) == 0) ? new Value(1) : new Value(0);
+            case NEQ:
+                return (left.compare(right) != 0) ? new Value(1) : new Value(0);
+            case LT:
+                return (left.compare(right) < 0) ? new Value(1) : new Value(0);
+            case GT:
+                return (left.compare(right) > 0) ? new Value(1) : new Value(0);
+            case LTE:
+                return (left.compare(right) <= 0) ? new Value(1) : new Value(0);
+            case GTE:
+                return (left.compare(right) >= 0) ? new Value(1) : new Value(0);
+            default:
+                throw new RuntimeException("Hata: Bilinmeyen operatör");
+        }
     }
 
     @Override

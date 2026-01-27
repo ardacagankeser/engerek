@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-27
 **Total Tasks:** 30
-**Completed:** 19
+**Completed:** 20
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 11
+**Pending:** 10
 
 ---
 
@@ -1026,21 +1026,21 @@ Implement Interpreter visit methods for expressions.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] visit(NumberNode) returns correct Value type
-- [ ] visit(StringNode) returns Value(String)
-- [ ] visit(IdentifierNode) looks up variables correctly
-- [ ] visit(IdentifierNode) throws Turkish error for undefined
-- [ ] visit(BinaryOpNode) handles all 10 operators
-- [ ] Type promotion works (int + float = float)
-- [ ] Follows STYLEGUIDE.md
+- [x] Build passes without errors
+- [x] visit(NumberNode) returns correct Value type
+- [x] visit(StringNode) returns Value(String)
+- [x] visit(IdentifierNode) looks up variables correctly
+- [x] visit(IdentifierNode) throws Turkish error for undefined
+- [x] visit(BinaryOpNode) handles all 10 operators
+- [x] Type promotion works (int + float = float)
+- [x] Follows STYLEGUIDE.md
 
 ### Dependencies
 - Requires: T-018
 - Blocks: (none)
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
