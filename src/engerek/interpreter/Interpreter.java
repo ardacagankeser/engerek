@@ -112,6 +112,8 @@ public class Interpreter implements NodeVisitor<Value> {
 
     @Override
     public Value visit(PrintNode node) {
+        Value value = node.getExpression().accept(this);
+        output.append(value.asString()).append("\n");
         return null;
     }
 
