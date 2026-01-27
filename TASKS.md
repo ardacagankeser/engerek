@@ -1307,6 +1307,9 @@ Create MainWindow JavaFX class with basic layout.
 - Add output TextArea (right, read-only)
 - Add "Çalıştır" button
 - Button does nothing yet (System.out.println placeholder)
+- **Logo Integration:**
+  - Set `logo.png` as application window icon
+  - Display logo (32x32) at left side of toolbar
 
 ### Explicitly Forbidden
 - Do NOT connect to interpreter yet
@@ -1342,6 +1345,8 @@ Create MainWindow JavaFX class with basic layout.
 - [ ] Right TextArea is read-only
 - [ ] Çalıştır button exists
 - [ ] SplitPane divides at 50%
+- [ ] Logo displayed in toolbar (32x32)
+- [ ] Logo set as window icon
 - [ ] Follows STYLEGUIDE.md
 - [ ] Class name matches DOMAIN.md
 
@@ -1421,6 +1426,7 @@ Add CSS styling to MainWindow.
 - Style: toolbar, buttons, text areas, status bar
 - Set monospace font for text areas
 - Apply CSS to scene in MainWindow
+- **Brand Colors:** Use `#D32F2F` (Engerek red) for accent elements (button hover, active states)
 
 ### Explicitly Forbidden
 - Do NOT add syntax highlighting CSS
@@ -1450,10 +1456,11 @@ Add CSS styling to MainWindow.
 - [ ] CSS file exists
 - [ ] Dark theme applied
 - [ ] Code editor uses monospace font
-- [ ] Button has hover state
+- [ ] Button has hover state using brand red (#D32F2F)
 - [ ] Status bar has background color
 - [ ] All JavaFX selectors valid
 - [ ] MainWindow loads CSS successfully
+- [ ] Brand colors applied per STYLEGUIDE.md
 - [ ] Follows STYLEGUIDE.md
 
 ### Dependencies

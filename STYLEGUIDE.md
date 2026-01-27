@@ -35,7 +35,8 @@ Engerek/
 │       │   └── NodeVisitor.java
 │       └── ui/
 │           ├── MainWindow.java
-│           └── style.css
+│           ├── style.css
+│           └── logo.png
 ├── .gitignore
 ├── RULES.md
 ├── ARCHITECTURE.md
@@ -46,6 +47,29 @@ Engerek/
 ```
 
 **Change Rule:** This structure may NOT be modified without explicit task authorization.
+
+---
+
+## Brand Identity
+
+### Logo
+
+**File Location:** `src/engerek/ui/logo.png`
+
+**Description:** Red snake forming a stylized "e" shape - represents the Engerek (viper) language identity.
+
+**Usage Requirements:**
+- **Window Icon:** Must be set as application icon in MainWindow
+- **Toolbar:** Display logo (32x32) at left side of toolbar
+- **About Dialog:** Display full-size logo (128x128) if dialog is implemented
+
+**Color Specification:**
+- **Primary Red:** `#D32F2F` (logo color, use for accent elements)
+- **Background:** Transparent PNG, works on both light and dark backgrounds
+
+**Prohibited:**
+- Do NOT alter the logo colors or proportions
+- Do NOT use the logo smaller than 16x16 pixels
 
 ---
 

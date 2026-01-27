@@ -192,7 +192,8 @@ src/
     │   ├── Value.java
     └── ui/                       (Layer 3)
         ├── MainWindow.java
-        └── style.css
+        ├── style.css
+        └── logo.png
 ```
 
 **This structure is IMMUTABLE.**
