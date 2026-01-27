@@ -306,3 +306,39 @@ Reset task from COMPLETED back to PENDING (for re-execution).
 - Select which task to execute
 - Resolve BLOCKED tasks
 - Modify control documents (RULES.md, DOMAIN.md, etc.)
+
+---
+
+## Build Commands (JavaFX)
+
+### Prerequisites
+JavaFX SDK must be installed and lib folder populated:
+```powershell
+# Copy JavaFX JARs to lib/ (one-time setup)
+Copy-Item "C:\javafx-sdk-17.0.18\lib\javafx.base.jar" -Destination "lib\"
+Copy-Item "C:\javafx-sdk-17.0.18\lib\javafx.controls.jar" -Destination "lib\"
+Copy-Item "C:\javafx-sdk-17.0.18\lib\javafx.graphics.jar" -Destination "lib\"
+Copy-Item "C:\javafx-sdk-17.0.18\bin\*.dll" -Destination "lib\"
+```
+
+### Compile All
+```powershell
+# turbo
+javac -encoding UTF-8 -d out -cp "src;lib\javafx.base.jar;lib\javafx.controls.jar;lib\javafx.graphics.jar" src/engerek/*.java src/engerek/ast/*.java src/engerek/ast/expressions/*.java src/engerek/ast/statements/*.java src/engerek/interpreter/*.java src/engerek/ui/*.java
+```
+
+### Run Application
+```powershell
+# turbo
+java --module-path "C:\javafx-sdk-17.0.18\lib" --add-modules javafx.controls -cp out engerek.ui.MainWindow
+```
+
+### Quick Test (Compile + Run)
+```powershell
+javac -encoding UTF-8 -d out -cp "src;lib\javafx.base.jar;lib\javafx.controls.jar;lib\javafx.graphics.jar" src/engerek/ui/MainWindow.java; java --module-path "C:\javafx-sdk-17.0.18\lib" --add-modules javafx.controls -cp out engerek.ui.MainWindow
+```
+
+### IDE Setup Note
+IDE'de JavaFX hatalarını çözmek için lib klasörünü proje kütüphanelerine ekleyin:
+- **VS Code:** `.vscode/settings.json` içine `java.project.referencedLibraries` ekleyin
+- **IntelliJ:** File > Project Structure > Libraries > Add lib/*.jar

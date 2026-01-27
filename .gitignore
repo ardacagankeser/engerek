@@ -27,3 +27,6 @@ hs_err_pid*
 .idea/
 *.iml
 out/
+
+# JavaFX Libraries (local only)
+lib/

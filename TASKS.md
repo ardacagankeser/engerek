@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-01-27
 **Total Tasks:** 30
-**Completed:** 25
+**Completed:** 26
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 5
+**Pending:** 4
 
 ---
 
@@ -1337,25 +1337,25 @@ Create MainWindow JavaFX class with basic layout.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors (requires JavaFX in classpath)
-- [ ] Class extends Application
-- [ ] Package is `engerek.ui`
-- [ ] Window opens when launched
-- [ ] Left TextArea is editable
-- [ ] Right TextArea is read-only
-- [ ] Çalıştır button exists
-- [ ] SplitPane divides at 50%
-- [ ] Logo displayed in toolbar (32x32)
-- [ ] Logo set as window icon
-- [ ] Follows STYLEGUIDE.md
-- [ ] Class name matches DOMAIN.md
+- [x] Build passes without errors (requires JavaFX in classpath)
+- [x] Class extends Application
+- [x] Package is `engerek.ui`
+- [x] Window opens when launched
+- [x] Left TextArea is editable
+- [x] Right TextArea is read-only
+- [x] Çalıştır button exists
+- [x] SplitPane divides at 50%
+- [x] Logo displayed in toolbar (32x32)
+- [x] Logo set as window icon
+- [x] Follows STYLEGUIDE.md
+- [x] Class name matches DOMAIN.md
 
 ### Dependencies
 - Requires: T-024
 - Blocks: T-026, T-027
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
