@@ -136,11 +136,49 @@ public class Interpreter implements NodeVisitor<Value> {
 
     @Override
     public Value visit(WhileNode node) {
+        int iterations = 0;
+        int MAX_LOOPS = 10000;
+
+        while (node.getCondition().accept(this).asFloat() != 0) {
+            iterations++;
+            if (iterations > MAX_LOOPS) {
+                throw new RuntimeException("Hata: Döngü limiti aşıldı (10000 iterasyon)");
+            }
+
+            for (engerek.ast.Node stmt : node.getBody()) {
+                stmt.accept(this);
+            }
+        }
         return null;
     }
 
     @Override
     public Value visit(ForNode node) {
+        int iterations = 0;
+        int MAX_LOOPS = 10000;
+
+        // Init
+        if (node.getInit() != null) {
+            node.getInit().accept(this);
+        }
+
+        // Condition check loop
+        while (node.getCondition().accept(this).asFloat() != 0) {
+            iterations++;
+            if (iterations > MAX_LOOPS) {
+                throw new RuntimeException("Hata: Döngü limiti aşıldı (10000 iterasyon)");
+            }
+
+            // Body
+            for (engerek.ast.Node stmt : node.getBody()) {
+                stmt.accept(this);
+            }
+
+            // Update
+            if (node.getUpdate() != null) {
+                node.getUpdate().accept(this);
+            }
+        }
         return null;
     }
 
