@@ -119,6 +119,18 @@ public class Interpreter implements NodeVisitor<Value> {
 
     @Override
     public Value visit(IfNode node) {
+        Value condition = node.getCondition().accept(this);
+
+        // In Engerek, 0 is false, anything else is true
+        if (condition.asFloat() != 0) {
+            for (engerek.ast.Node stmt : node.getThenBody()) {
+                stmt.accept(this);
+            }
+        } else if (node.getElseBody() != null) {
+            for (engerek.ast.Node stmt : node.getElseBody()) {
+                stmt.accept(this);
+            }
+        }
         return null;
     }
 
