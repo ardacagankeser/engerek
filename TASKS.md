@@ -1,11 +1,11 @@
 # TASKS.md - Atomic Task Breakdown
 
-**Last Updated:** 2026-01-26
+**Last Updated:** 2026-01-27
 **Total Tasks:** 30
-**Completed:** 17
+**Completed:** 18
 **In Progress:** 0
 **Blocked:** 0
-**Pending:** 13
+**Pending:** 12
 
 ---
 
@@ -911,24 +911,24 @@ Create Value class for runtime type system.
 - [x] Revertable independently
 
 ### Verification Checklist
-- [ ] Build passes without errors
-- [ ] Package is `engerek.interpreter`
-- [ ] Three constructors exist
-- [ ] Type enum has 3 values
-- [ ] asInt() converts float to int
-- [ ] asFloat() converts int to float
-- [ ] add() concatenates strings
-- [ ] add() promotes int+float to float
-- [ ] Error messages in Turkish
-- [ ] Follows STYLEGUIDE.md
-- [ ] Class name matches DOMAIN.md
+- [x] Build passes without errors
+- [x] Package is `engerek.interpreter`
+- [x] Three constructors exist
+- [x] Type enum has 3 values
+- [x] asInt() converts float to int
+- [x] asFloat() converts int to float
+- [x] add() concatenates strings
+- [x] add() promotes int+float to float
+- [x] Error messages in Turkish
+- [x] Follows STYLEGUIDE.md
+- [x] Class name matches DOMAIN.md
 
 ### Dependencies
 - Requires: (none)
 - Blocks: T-018
 
 ### Status
-PENDING
+COMPLETED
 
 ---
 
@@ -1608,25 +1608,3 @@ Update .gitignore to exclude compiled files.
 COMPLETED
 
 ---
-
-## Summary Statistics
-
-**Total Tasks:** 30
-
-**By Status:**
-- PENDING: 15
-- IN_PROGRESS: 0
-- BLOCKED: 0
-- COMPLETED: 15
-
-**By Layer:**
-- Language Processing: 15 tasks (T-001 to T-015)
-- Interpreter: 9 tasks (T-016 to T-023, T-029)
-- UI: 5 tasks (T-024 to T-028)
-- Project: 1 task (T-030)
-
-**Critical Path:**
-T-004 → T-005... T-014 → T-015 → T-018 → T-019...T-023 → T-026 → T-029
-
-**Next Available:**
-T-001, T-002, T-003, T-004, T-017, T-024, T-030 (no dependencies)
