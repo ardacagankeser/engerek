@@ -4,7 +4,7 @@ eğer (num > 15) ise
 	iken(num > 0)
 		num = num - 1
 	son
-aksihaldeeğer (num > 7) ise
+yoksa (num > 7) ise
 	yazdır(2)
 değilse
 	yazdır(4)

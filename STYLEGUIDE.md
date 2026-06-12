@@ -34,8 +34,8 @@ Engerek/
 │       │   ├── Value.java
 │       │   └── NodeVisitor.java
 │       └── ui/
-│           ├── MainWindow.java
-│           ├── style.css
+│           ├── WebServer.java
+│           ├── index.html
 │           └── logo.png
 ├── .gitignore
 ├── RULES.md
@@ -314,30 +314,24 @@ NEEDED: Split into multiple classes or update STYLEGUIDE.md limit
 
 ---
 
-## JavaFX Specific Rules
+## Web UI Specific Rules
 
-### FXML
-- **Not used** in this project
-- **Reason:** Keeping UI simple and code-based
+The UI is browser-based, served by `engerek.ui.WebServer` (JDK
+`com.sun.net.httpserver`). No JavaFX, no external frontend framework.
 
-### CSS
-- **File:** `src/engerek/ui/style.css`
-- **Format:** Dark theme, VS Code inspired
-- **Selectors:** Use JavaFX class names (`.button`, `.text-area`)
+### Frontend
+- **File:** `src/engerek/ui/index.html` — single self-contained file
+  (HTML + inline CSS + vanilla JS). No build step, no npm.
+- **Theme:** Dark, VS Code inspired; brand red `#D32F2F` for accents.
+- **CSS selectors:** Standard web selectors (`#editor`, `#output`, `button#run`).
 
-### UI Component Naming
-- **Format:** `camelCase` for instance variables
+### Server endpoints
+- `GET /` → serves `index.html`
+- `POST /calistir` → runs source, returns JSON `{"ok":bool,"cikti":string}`
 
-```java
-// ✓ CORRECT
-private TextArea codeEditor;
-private TextArea outputPanel;
-private Label statusLabel;
-
-// ✗ WRONG
-private TextArea CodeEditor; // PascalCase
-private TextArea code_editor; // snake_case
-```
+### Resource loading
+- Web assets (`index.html`, `logo.png`) are loaded from the classpath via
+  `getResourceAsStream`; `setup.ps1` copies them into `out/engerek/ui/`.
 
 ---
 

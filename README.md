@@ -10,8 +10,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-11+-orange?style=flat-square&logo=openjdk" alt="Java 11+"/>
-  <img src="https://img.shields.io/badge/JavaFX-17-blue?style=flat-square" alt="JavaFX 17"/>
-  <img src="https://img.shields.io/badge/Platform-Windows-lightgrey?style=flat-square&logo=windows" alt="Windows"/>
+  <img src="https://img.shields.io/badge/UI-Taray%C4%B1c%C4%B1%20Tabanl%C4%B1-blue?style=flat-square&logo=html5" alt="Tarayıcı Tabanlı IDE"/>
+  <img src="https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-Yok-success?style=flat-square" alt="Sıfır Bağımlılık"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
 </p>
 
@@ -37,8 +37,11 @@
 
 ### Gereksinimler
 
-- **Java 11+** ([OpenJDK](https://adoptium.net/) önerilir)
-- **JavaFX 17 SDK** ([Gluon](https://gluonhq.com/products/javafx/))
+- **Java 11+** ([OpenJDK](https://adoptium.net/) önerilir) — **başka hiçbir şey gerekmez!**
+
+> Engerek tamamen **sıfır harici bağımlılıkla** çalışır. Arayüz tarayıcı
+> tabanlıdır ve JDK'nın yerleşik HTTP sunucusuyla servis edilir; JavaFX SDK,
+> native kütüphane veya paket yöneticisi gerekmez.
 
 ### Kurulum (Windows)
 
@@ -47,14 +50,16 @@
 git clone https://github.com/ardacagankeser/engerek.git
 cd engerek
 
-# 2. JavaFX 17 SDK indir ve C:\javafx-sdk-17 klasörüne çıkart
-
-# 3. Kurulum scriptini çalıştır
+# 2. Derle
 .\scripts\setup.ps1
 
-# 4. Uygulamayı başlat
+# 3. IDE'yi başlat (tarayıcıda açılır)
 .\scripts\run.ps1
 ```
+
+> Diğer platformlar (Linux/macOS): `javac -d out src/engerek/**/*.java` ile
+> derleyip `java -cp out engerek.Engerek` ile çalıştırın; IDE
+> `http://localhost:8080` adresinde açılır.
 
 ---
 
@@ -66,6 +71,7 @@ cd engerek
 değişken isim = "Engerek"
 değişken yas = 20
 değişken pi = 3.14
+// "değişken" yerine "tanım" da yazabilirsiniz — ikisi de aynıdır
 ```
 
 ### Aritmetik İşlemler
@@ -74,25 +80,34 @@ değişken pi = 3.14
 değişken a = 10
 değişken b = 3
 
-yazdır a + b    // Toplama: 13
-yazdır a - b    // Çıkarma: 7
-yazdır a * b    // Çarpma: 30
-yazdır a / b    // Bölme: 3.33...
+yazdır(a + b)    // Toplama: 13
+yazdır(a - b)    // Çıkarma: 7
+yazdır(a * b)    // Çarpma: 30
+yazdır(a / b)    // Bölme: 3.33...
+yazdır(a % b)    // Mod (kalan): 1
+yazdır(-a)       // Tekli eksi: -10
+```
+
+### Yorum Satırları
+
+```
+// Bu bir yorum satırıdır, çalıştırılmaz
+değişken x = 5    // satır sonunda da yorum yazılabilir
 ```
 
 ### Koşullu İfadeler
 
+> Not: Koşul parantez içinde yazılır ve blok `son` ile kapatılır.
+
 ```
 değişken puan = 85
 
-eğer puan >= 90 ise
-    yazdır "Mükemmel!"
+eğer (puan >= 90) ise
+    yazdır("Mükemmel!")
+yoksa (puan >= 70) ise
+    yazdır("Başarılı")
 değilse
-    eğer puan >= 70 ise
-        yazdır "Başarılı"
-    değilse
-        yazdır "Çalışmalısın"
-    son
+    yazdır("Çalışmalısın")
 son
 ```
 
@@ -101,17 +116,22 @@ son
 ```
 değişken sayac = 1
 
-iken sayac <= 5 yap
-    yazdır sayac
+iken (sayac <= 5)
+    yazdır(sayac)
     sayac = sayac + 1
 son
 ```
 
 ### For Döngüsü
 
+> Not: Sayaç değişkeni döngüden önce tanımlanmalıdır. Söz dizimi:
+> `için(başlangıç, koşul, güncelleme)`
+
 ```
-için i = 1, 10 yap
-    yazdır i
+değişken i = 0
+
+için(i = 1, i <= 10, i = i + 1)
+    yazdır(i)
 son
 ```
 
@@ -120,7 +140,7 @@ son
 ```
 değişken ad = "Mustafa Kemal"
 değişken soyad = "Atatürk"
-yazdır ad + " " + soyad    // "Mustafa Kemal Atatürk"
+yazdır(ad + " " + soyad)    // "Mustafa Kemal Atatürk"
 ```
 
 ---
@@ -129,15 +149,24 @@ yazdır ad + " " + soyad    // "Mustafa Kemal Atatürk"
 
 | Türkçe | İngilizce Karşılığı | Açıklama |
 |--------|---------------------|----------|
-| `değişken` | `var` / `let` | Değişken tanımlama |
+| `tanım` / `değişken` | `var` / `let` | Değişken tanımlama (ikisi de geçerli) |
 | `yazdır` | `print` | Çıktı yazdırma |
 | `eğer` | `if` | Koşul başlangıcı |
 | `ise` | `then` | Koşul devamı |
+| `yoksa` | `else if` | Ara koşul dalı |
 | `değilse` | `else` | Alternatif dal |
 | `son` | `end` | Blok sonu |
 | `iken` | `while` | While döngüsü |
 | `için` | `for` | For döngüsü |
-| `yap` | `do` | Döngü gövdesi başlangıcı |
+
+### Operatörler
+
+| Operatör | Açıklama |
+|----------|----------|
+| `+` `-` `*` `/` `%` | Aritmetik (toplama, çıkarma, çarpma, bölme, mod) |
+| `==` `!=` `<` `>` `<=` `>=` | Karşılaştırma |
+| `-x` | Tekli eksi (negatif) |
+| `//` | Yorum satırı |
 
 ---
 
@@ -148,7 +177,7 @@ Engerek, **3 katmanlı mimari** ile tasarlanmıştır:
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                      UI KATMANI                         │
-│              JavaFX Tabanlı IDE Arayüzü                 │
+│        Tarayıcı Tabanlı IDE (JDK HTTP Sunucusu)         │
 │         Kod Editörü • Çıktı Paneli • Toolbar            │
 └────────────────────────┬────────────────────────────────┘
                          │
@@ -174,7 +203,7 @@ Engerek, **3 katmanlı mimari** ile tasarlanmıştır:
 
 | Katman | Sınıflar | Görev |
 |--------|----------|-------|
-| **UI** | `MainWindow` | Kullanıcı arayüzü, kod editörü, çıktı paneli |
+| **UI** | `WebServer` + `index.html` | HTTP sunucusu + tarayıcı arayüzü (editör, çıktı) |
 | **Interpreter** | `Interpreter`, `Value` | AST'yi çalıştırma, değişken yönetimi |
 | **Language** | `LexicalAnalyzer`, `SyntaxAnalyzer`, `*Node` | Tokenize, parse, AST oluşturma |
 
@@ -184,15 +213,16 @@ Engerek, **3 katmanlı mimari** ile tasarlanmıştır:
 
 | Teknoloji | Versiyon | Kullanım Amacı |
 |-----------|----------|----------------|
-| **Java** | 11+ | Ana programlama dili |
-| **JavaFX** | 17 LTS | Masaüstü UI framework |
+| **Java** | 11+ | Yorumlayıcı ve sunucu |
+| **`com.sun.net.httpserver`** | JDK yerleşik | Hafif HTTP sunucusu (UI servisi) |
+| **HTML / CSS / JS** | - | Tarayıcı tabanlı IDE arayüzü |
 | **Visitor Pattern** | - | AST traversal için tasarım deseni |
 
 ### Tasarım Kararları
 
-- **FXML Yok**: Tüm UI kod tabanlı — öğrenmesi ve değiştirmesi kolay
-- **External Dependency Yok**: Sadece Java ve JavaFX — basit kurulum
-- **Modüler Yapı**: Her katman bağımsız test edilebilir
+- **Sıfır Harici Bağımlılık**: Yalnızca saf JDK — JavaFX/SDK/native kütüphane yok
+- **Tarayıcı Tabanlı UI**: Her platformda çalışır, kurulumu kolay
+- **Modüler Yapı**: Her katman bağımsız test edilebilir (15 JUnit testi)
 - **Türkçe Hata Mesajları**: Kullanıcı dostu deneyim
 
 ---
@@ -228,15 +258,15 @@ engerek/
 │   │   └── 📄 Value.java            # Çalışma zamanı değerler
 │   │
 │   └── 📂 ui/                       # Kullanıcı Arayüzü
-│       ├── 📄 MainWindow.java       # Ana pencere
-│       ├── 📄 style.css             # Tema stilleri
+│       ├── 📄 WebServer.java        # JDK tabanlı HTTP sunucusu
+│       ├── 📄 index.html            # Tarayıcı IDE (HTML/CSS/JS)
 │       └── 🖼️ logo.png              # Uygulama logosu
 │
 ├── 📂 scripts/
 │   ├── 📄 setup.ps1                 # Kurulum scripti
 │   └── 📄 run.ps1                   # Çalıştırma scripti
 │
-├── 📂 lib/                          # JavaFX kütüphaneleri (local)
+├── 📂 lib/                          # Yerel test kütüphanesi (JUnit jar, opsiyonel)
 │
 ├── 📄 README.md
 ├── 📄 ARCHITECTURE.md               # Mimari dokümantasyonu

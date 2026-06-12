@@ -48,9 +48,9 @@ This document defines the **ONLY** allowed entity names, terms, and concepts in 
 
 | Canonical Name | Forbidden Synonyms | Definition |
 |----------------|-------------------|------------|
-| `MainWindow` | IDE, EditorWindow, App | Main JavaFX application window |
-| `codeEditor` | inputArea, sourceEditor | Left panel TextArea |
-| `outputPanel` | console, resultArea | Right panel TextArea |
+| `WebServer` | Server, HttpServer, App | JDK-based HTTP server that serves the IDE |
+| `codeEditor` | inputArea, sourceEditor | Left panel `<textarea>` (browser) |
+| `outputPanel` | console, resultArea | Right panel output `<pre>` (browser) |
 
 ---
 

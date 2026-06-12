@@ -24,11 +24,12 @@ public class LexicalAnalyzer {
     public static final int LTE = 32; // <=
     public static final int GTE = 33; // >=
     public static final int PRINT = 34; // print keyword
+    public static final int MOD_OP = 35; // %
     public static final int EOF = -1;
 
     // Keyword codes
     public static final int EGER = 101;
-    public static final int AKSI_HALDE_EGER = 102;
+    public static final int YOKSA = 102;
     public static final int ISE = 103;
     public static final int DEGILSE = 104;
     public static final int TANIM = 105;
@@ -47,17 +48,30 @@ public class LexicalAnalyzer {
     private int lexLen;
     private int nextToken;
     private PushbackReader reader;
-    private boolean eofPrinted = false; // Flag to track EOF printing
 
-    // Constructor
+    // Constructor: read source from a file path
     public LexicalAnalyzer(String filePath) throws IOException {
         try {
-            reader = new PushbackReader(new FileReader(filePath));
-            getChar();
+            init(new FileReader(filePath));
         } catch (FileNotFoundException e) {
             System.err.println("File not found: " + filePath);
             throw e; // Rethrow the exception
         }
+    }
+
+    // Constructor: read source from any character stream (e.g. editor text)
+    public LexicalAnalyzer(Reader source) throws IOException {
+        init(source);
+    }
+
+    /** Creates a lexer that reads directly from a source string. */
+    public static LexicalAnalyzer fromSource(String source) throws IOException {
+        return new LexicalAnalyzer(new StringReader(source));
+    }
+
+    private void init(Reader source) throws IOException {
+        reader = new PushbackReader(source);
+        getChar();
     }
 
     // Add character to lexeme
@@ -82,6 +96,7 @@ public class LexicalAnalyzer {
             else
                 charClass = UNKNOWN;
         } else {
+            nextChar = '\0'; // sentinel so whitespace/comment skip loops terminate at EOF
             charClass = -1; // EOF
         }
     }
@@ -96,7 +111,7 @@ public class LexicalAnalyzer {
     // Lexical analyzer for arithmetic expressions
     public int lex() throws IOException {
         lexLen = 0;
-        getNonBlank();
+        skipWhitespaceAndComments();
 
         switch (charClass) {
             // Parse identifiers and keywords
@@ -174,15 +189,28 @@ public class LexicalAnalyzer {
                 break;
         } // End of switch
 
-        if (nextToken != EOF)
-            System.out.println(
-                    "Next token is: " + nextToken + ", Next lexeme is " + new String(lexeme, 0, lexLen).trim());
-        else if (!eofPrinted) {
-            System.out.println("Next token is: -1, Next lexeme is EOF");
-            eofPrinted = true;
-        }
-
         return nextToken;
+    }
+
+    // Skip whitespace and // line comments before the next token
+    private void skipWhitespaceAndComments() throws IOException {
+        getNonBlank();
+        while (charClass != -1 && nextChar == '/') {
+            int peek = reader.read();
+            if (peek == '/') {
+                // Line comment: consume until end of line or EOF
+                getChar();
+                while (charClass != -1 && nextChar != '\n') {
+                    getChar();
+                }
+                getNonBlank();
+            } else {
+                if (peek != -1) {
+                    reader.unread((char) peek);
+                }
+                break; // a lone '/' is a division operator
+            }
+        }
     }
 
     // Lookup operators and parentheses and return the token
@@ -211,6 +239,10 @@ public class LexicalAnalyzer {
             case '/':
                 addChar();
                 nextToken = DIV_OP;
+                break;
+            case '%':
+                addChar();
+                nextToken = MOD_OP;
                 break;
             case '=':
                 addChar();
@@ -273,13 +305,14 @@ public class LexicalAnalyzer {
         switch (lexeme) {
             case "eğer":
                 return EGER;
-            case "aksihaldeeğer":
-                return AKSI_HALDE_EGER;
+            case "yoksa":
+                return YOKSA;
             case "ise":
                 return ISE;
             case "değilse":
                 return DEGILSE;
             case "tanım":
+            case "değişken":
                 return TANIM;
             case "için":
                 return ICIN;
@@ -329,10 +362,6 @@ public class LexicalAnalyzer {
     }
 
     public int getNextToken() {
-        if (nextToken == EOF && !eofPrinted) {
-            eofPrinted = true;
-            return EOF;
-        }
         return nextToken;
     }
 

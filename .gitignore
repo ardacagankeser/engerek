@@ -27,6 +27,7 @@ hs_err_pid*
 .idea/
 *.iml
 out/
+build/
 
-# JavaFX Libraries (local only)
+# Local libraries (JUnit test jar, downloaded on demand by scripts/test.ps1)
 lib/

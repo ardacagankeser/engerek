@@ -104,6 +104,23 @@ public class Value {
         }
     }
 
+    public Value modulo(Value other) {
+        if (this.type == Type.STRING || other.type == Type.STRING) {
+            throw new RuntimeException("Hata: Metinlerle mod işlemi yapılamaz");
+        }
+
+        double div = other.asFloat();
+        if (div == 0) {
+            throw new RuntimeException("Hata: Sıfıra bölme hatası");
+        }
+
+        if (this.type == Type.FLOAT || other.type == Type.FLOAT) {
+            return new Value(this.asFloat() % other.asFloat());
+        } else {
+            return new Value(this.asInt() % other.asInt());
+        }
+    }
+
     public int compare(Value other) {
         if (this.type == Type.STRING && other.type == Type.STRING) {
             return this.asString().compareTo(other.asString());

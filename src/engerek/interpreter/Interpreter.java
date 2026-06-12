@@ -33,6 +33,9 @@ public class Interpreter implements NodeVisitor<Value> {
 
     @Override
     public Value visit(ProgramNode node) {
+        for (engerek.ast.Node stmt : node.getStatements()) {
+            stmt.accept(this);
+        }
         return null;
     }
 
@@ -74,6 +77,8 @@ public class Interpreter implements NodeVisitor<Value> {
                 return left.multiply(right);
             case DIV:
                 return left.divide(right);
+            case MOD:
+                return left.modulo(right);
             case EQ:
                 return (left.compare(right) == 0) ? new Value(1) : new Value(0);
             case NEQ:

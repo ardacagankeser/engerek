@@ -2,12 +2,13 @@
 
 ## System Overview
 
-Engerek is a **3-layer interpreted language system** with a JavaFX UI.
+Engerek is a **3-layer interpreted language system** with a browser-based UI
+served by the JDK's built-in HTTP server (zero external dependencies).
 
 ```
 ┌─────────────────────────────────────┐
-│          UI Layer (JavaFX)          │
-│      engerek.ui.MainWindow          │
+│     UI Layer (Browser + HTTP)       │
+│      engerek.ui.WebServer           │
 └──────────────┬──────────────────────┘
                │
                ▼
@@ -84,22 +85,21 @@ Engerek is a **3-layer interpreted language system** with a JavaFX UI.
 **Package:** `engerek.ui`
 
 **Responsibilities:**
-- Display code editor
-- Display output panel
-- Trigger code execution
-- Show error messages
+- Serve the IDE page (HTML/CSS/JS) over HTTP
+- Expose a `POST /calistir` endpoint that runs source code
+- Return output / Turkish error messages as JSON
 
 **May Depend On:**
 - Interpreter layer
 - Language Processing layer
-- JavaFX libraries
+- JDK built-in HTTP server (`com.sun.net.httpserver`)
 
 **Must NOT Depend On:**
 - Internal interpreter implementation details
 
 **Files:**
-- `src/engerek/ui/MainWindow.java`
-- `src/engerek/ui/style.css`
+- `src/engerek/ui/WebServer.java`
+- `src/engerek/ui/index.html`
 
 ---
 
@@ -108,12 +108,12 @@ Engerek is a **3-layer interpreted language system** with a JavaFX UI.
 **File:** `src/engerek/Engerek.java`
 
 **Responsibility:**
-- Launch JavaFX application
-- Bootstrap MainWindow
+- Start the WebServer (UI layer)
+- Open the IDE in the default browser
 
 **May Depend On:**
 - UI layer
-- JavaFX libraries
+- JDK standard library (`java.awt.Desktop` for browser launch)
 
 ---
 
@@ -191,8 +191,8 @@ src/
     │   ├── Interpreter.java
     │   ├── Value.java
     └── ui/                       (Layer 3)
-        ├── MainWindow.java
-        ├── style.css
+        ├── WebServer.java
+        ├── index.html
         └── logo.png
 ```
 

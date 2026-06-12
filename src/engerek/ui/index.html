@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engerek - Türkçe Programlama Dili</title>
+<style>
+  :root {
+    --bg: #1e1e1e;
+    --panel: #181818;
+    --toolbar: #2d2d2d;
+    --border: #3c3c3c;
+    --text: #d4d4d4;
+    --muted: #9aa0a6;
+    --brand: #D32F2F;
+    --brand-hover: #e53935;
+    --brand-press: #b71c1c;
+    --ok: #4caf50;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  header {
+    background: var(--toolbar);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header .logo { font-size: 22px; }
+  header h1 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: .3px;
+  }
+  header .spacer { flex: 1; }
+  header .hint { color: var(--muted); font-size: 12px; margin-right: 4px; }
+  button#run {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .12s ease;
+  }
+  button#run:hover { background: var(--brand-hover); }
+  button#run:active { background: var(--brand-press); }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+  }
+  .pane { display: flex; flex-direction: column; min-height: 0; }
+  .pane-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--muted);
+    padding: 8px 14px 4px;
+  }
+  #editor, #output {
+    flex: 1;
+    margin: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 12px 14px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+    white-space: pre;
+    overflow: auto;
+    tab-size: 4;
+  }
+  #editor { border-right: 1px solid var(--border); }
+  #output { background: var(--panel); }
+  #output.error { color: #ff6b6b; }
+  footer {
+    background: var(--brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <span class="logo">🐍</span>
+    <h1>Engerek</h1>
+    <span class="spacer"></span>
+    <span class="hint">Ctrl + Enter</span>
+    <button id="run">Çalıştır</button>
+  </header>
+  <main>
+    <section class="pane">
+      <div class="pane-label">Kod</div>
+      <textarea id="editor" spellcheck="false" autofocus>// Engerek'e hoş geldiniz!
+tanım toplam = 0
+
+için(toplam = 1, toplam <= 5, toplam = toplam + 1)
+	yazdır(toplam)
+son
+
+değişken sayi = 7
+eğer (sayi % 2 == 0) ise
+	yazdır("çift")
+yoksa (sayi > 5) ise
+	yazdır("beşten büyük tek")
+değilse
+	yazdır("küçük")
+son</textarea>
+    </section>
+    <section class="pane">
+      <div class="pane-label">Çıktı</div>
+      <pre id="output"></pre>
+    </section>
+  </main>
+  <footer id="status">Hazır</footer>
+
+<script>
+  const editor = document.getElementById('editor');
+  const output = document.getElementById('output');
+  const status = document.getElementById('status');
+  const runBtn = document.getElementById('run');
+
+  async function calistir() {
+    status.textContent = 'Çalıştırılıyor...';
+    output.classList.remove('error');
+    try {
+      const res = await fetch('/calistir', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        body: editor.value
+      });
+      const data = await res.json();
+      output.textContent = data.cikti || '';
+      if (data.ok) {
+        status.textContent = 'Hazır';
+      } else {
+        status.textContent = 'Hata';
+        output.classList.add('error');
+      }
+    } catch (e) {
+      status.textContent = 'Bağlantı hatası';
+      output.textContent = String(e);
+      output.classList.add('error');
+    }
+  }
+
+  runBtn.addEventListener('click', calistir);
+  editor.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      calistir();
+    }
+    // Tab tuşu girinti eklesin (odak kaybetmesin)
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const s = editor.selectionStart, end = editor.selectionEnd;
+      editor.value = editor.value.slice(0, s) + '\t' + editor.value.slice(end);
+      editor.selectionStart = editor.selectionEnd = s + 1;
+    }
+  });
+</script>
+</body>
+</html>

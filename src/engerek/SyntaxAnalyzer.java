@@ -28,6 +28,16 @@ public class SyntaxAnalyzer {
         nextToken = lexer.lex();
     }
 
+    public SyntaxAnalyzer(LexicalAnalyzer lexer) throws IOException {
+        this.lexer = lexer;
+        this.nextToken = lexer.lex();
+    }
+
+    /** Creates a parser that reads directly from a source string. */
+    public static SyntaxAnalyzer fromSource(String source) throws IOException {
+        return new SyntaxAnalyzer(LexicalAnalyzer.fromSource(source));
+    }
+
     public ProgramNode parse() throws IOException {
         ProgramNode programNode = program();
         if (nextToken != LexicalAnalyzer.EOF) {
@@ -64,6 +74,22 @@ public class SyntaxAnalyzer {
         }
     }
 
+    /**
+     * Parses a sequence of statements until a block terminator is reached.
+     * Terminators are: son, değilse, aksihaldeeğer, or EOF. The caller is
+     * responsible for consuming the terminator token.
+     */
+    private List<Node> parseBlock() throws IOException {
+        List<Node> statements = new ArrayList<>();
+        while (nextToken != LexicalAnalyzer.SON
+                && nextToken != LexicalAnalyzer.DEGILSE
+                && nextToken != LexicalAnalyzer.YOKSA
+                && nextToken != LexicalAnalyzer.EOF) {
+            statements.add(statement());
+        }
+        return statements;
+    }
+
     private IfNode ifStatement() throws IOException {
         match(LexicalAnalyzer.EGER);
         match(LexicalAnalyzer.LEFT_PAREN);
@@ -71,8 +97,7 @@ public class SyntaxAnalyzer {
         match(LexicalAnalyzer.RIGHT_PAREN);
         match(LexicalAnalyzer.ISE);
 
-        List<Node> thenBody = new ArrayList<>();
-        thenBody.add(statement());
+        List<Node> thenBody = parseBlock();
 
         List<Node> elseBody = parseElseChain();
 
@@ -81,15 +106,14 @@ public class SyntaxAnalyzer {
     }
 
     private List<Node> parseElseChain() throws IOException {
-        if (nextToken == LexicalAnalyzer.AKSI_HALDE_EGER) {
-            match(LexicalAnalyzer.AKSI_HALDE_EGER);
+        if (nextToken == LexicalAnalyzer.YOKSA) {
+            match(LexicalAnalyzer.YOKSA);
             match(LexicalAnalyzer.LEFT_PAREN);
             Node cond = condition();
             match(LexicalAnalyzer.RIGHT_PAREN);
             match(LexicalAnalyzer.ISE);
 
-            List<Node> body = new ArrayList<>();
-            body.add(statement());
+            List<Node> body = parseBlock();
 
             List<Node> nextElse = parseElseChain();
 
@@ -98,9 +122,7 @@ public class SyntaxAnalyzer {
             return result;
         } else if (nextToken == LexicalAnalyzer.DEGILSE) {
             match(LexicalAnalyzer.DEGILSE);
-            List<Node> body = new ArrayList<>();
-            body.add(statement());
-            return body;
+            return parseBlock();
         }
         return null;
     }
@@ -132,8 +154,7 @@ public class SyntaxAnalyzer {
         Node update = modification();
         match(LexicalAnalyzer.RIGHT_PAREN);
 
-        List<Node> body = new ArrayList<>();
-        body.add(statement());
+        List<Node> body = parseBlock();
 
         match(LexicalAnalyzer.SON);
         return new ForNode(init, cond, update, body);
@@ -145,8 +166,7 @@ public class SyntaxAnalyzer {
         Node cond = condition();
         match(LexicalAnalyzer.RIGHT_PAREN);
 
-        List<Node> body = new ArrayList<>();
-        body.add(statement());
+        List<Node> body = parseBlock();
 
         match(LexicalAnalyzer.SON);
         return new WhileNode(cond, body);
@@ -181,8 +201,16 @@ public class SyntaxAnalyzer {
 
     private Node term() throws IOException {
         Node left = factor();
-        while (nextToken == LexicalAnalyzer.MULT_OP || nextToken == LexicalAnalyzer.DIV_OP) {
-            Operator op = (nextToken == LexicalAnalyzer.MULT_OP) ? Operator.MULT : Operator.DIV;
+        while (nextToken == LexicalAnalyzer.MULT_OP || nextToken == LexicalAnalyzer.DIV_OP
+                || nextToken == LexicalAnalyzer.MOD_OP) {
+            Operator op;
+            if (nextToken == LexicalAnalyzer.MULT_OP) {
+                op = Operator.MULT;
+            } else if (nextToken == LexicalAnalyzer.DIV_OP) {
+                op = Operator.DIV;
+            } else {
+                op = Operator.MOD;
+            }
             matchMultiplicativeOperator();
             Node right = factor();
             left = new BinaryOpNode(left, op, right);
@@ -191,6 +219,12 @@ public class SyntaxAnalyzer {
     }
 
     private Node factor() throws IOException {
+        if (nextToken == LexicalAnalyzer.SUB_OP) {
+            // Unary minus: -x is treated as (0 - x)
+            match(LexicalAnalyzer.SUB_OP);
+            Node operand = factor();
+            return new BinaryOpNode(new NumberNode(0), Operator.SUB, operand);
+        }
         if (nextToken == LexicalAnalyzer.IDENT) {
             String name = getCurrentLexeme();
             match(LexicalAnalyzer.IDENT);
@@ -254,10 +288,11 @@ public class SyntaxAnalyzer {
     }
 
     private void matchMultiplicativeOperator() throws IOException {
-        if (nextToken == LexicalAnalyzer.MULT_OP || nextToken == LexicalAnalyzer.DIV_OP) {
+        if (nextToken == LexicalAnalyzer.MULT_OP || nextToken == LexicalAnalyzer.DIV_OP
+                || nextToken == LexicalAnalyzer.MOD_OP) {
             nextToken = lexer.lex();
         } else {
-            error("Expected multiplicative operator (* or /)");
+            error("Expected multiplicative operator (*, / or %)");
         }
     }
 

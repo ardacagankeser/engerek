@@ -1,11 +1,72 @@
 # TASKS.md - Atomic Task Breakdown
 
-**Last Updated:** 2026-01-27
+**Last Updated:** 2026-06-12
 **Total Tasks:** 30
 **Completed:** 26
 **In Progress:** 0
 **Blocked:** 0
 **Pending:** 4
+
+---
+
+## Faz 0 — Temeli Sağlamlaştırma (2026-06-12)
+
+Tam kapsamlı dile giden yolda zemini düzelten temel iyileştirmeler. Tümü
+`scripts/test.ps1` altındaki JUnit testleriyle doğrulanmıştır (13/13 geçer).
+
+### Yapılanlar
+- **Çok-deyimli bloklar:** `eğer`/`iken`/`için` blokları artık tek deyimle
+  sınırlı değil. Parser'a `parseBlock()` eklendi; gövdeler `son`/`değilse`/
+  `aksihaldeeğer`/EOF'a kadar deyim okur. (AST düğümleri zaten `List<Node>`
+  tutuyordu — değişiklik yalnızca `SyntaxAnalyzer`'da.)
+- **String'den çalıştırma:** `LexicalAnalyzer`/`SyntaxAnalyzer` artık dosya
+  yanında doğrudan kaynak metinden okuyabiliyor (`fromSource`, `Reader`
+  constructor). UI'nin editör metnini çalıştırabilmesinin önünü açar.
+- **Hata düzeltmesi:** `Interpreter.visit(ProgramNode)` boş bir stub'tı ve
+  programdaki deyimleri hiç çalıştırmıyordu (UI bağlı olmadığından fark
+  edilmemiş). Artık tüm deyimleri çalıştırıyor.
+- **Yorum satırları:** `//` ile satır sonuna kadar yorum desteği (lexer).
+- **Tekli eksi:** `-5`, `a * -2` gibi negatif ifadeler (`(0 - x)` olarak).
+- **Modülo:** `%` operatörü (lexer token, `Operator.MOD`, `Value.modulo`).
+- **`değişken` ↔ `tanım` eş anlamlısı:** README'nin kullandığı `değişken`
+  artık `tanım` ile aynı; dokümanlar↔dil tutarsızlığı giderildi.
+- **EOF güvenliği:** `getChar` EOF'ta `nextChar='\0'` set ederek olası sonsuz
+  boşluk-atlama döngüsünü engeller.
+- **Debug temizliği:** Lexer'ın her token için stdout'a bastığı
+  "Next token is..." çıktısı kaldırıldı (program çıktısını kirletiyordu).
+- **Test altyapısı:** `test/engerek/InterpreterTest.java` (JUnit 5) +
+  `scripts/test.ps1` (JUnit standalone jar'ı gerekirse indirir, derler, çalıştırır).
+- **Dokümanlar:** README örnekleri gerçek sözdizimine göre düzeltildi
+  (koşullarda parantez, doğru `iken`/`için` formu, `yap` kaldırıldı).
+  `examples/faz0_ozellikleri.eng` showcase eklendi; bozuk `src/input3.txt` düzeltildi.
+
+### UI — JavaFX'ten tarayıcı tabanlı IDE'ye geçildi (T-026 / T-027 / T-028 — COMPLETED)
+
+UI önce JavaFX ile yazıldı; ancak JavaFX ağır bağımlılık getiriyordu (ayrı SDK,
+native DLL, module-path) ve projenin "sıfır bağımlılık" felsefesiyle çelişiyordu.
+Bu yüzden UI katmanı **JDK'nın yerleşik `com.sun.net.httpserver`'ı + tarayıcı
+tabanlı bir IDE'ye** (HTML/CSS/JS) taşındı. Yorumlayıcı/lexer/parser hiç
+değişmedi — yalnızca UI katmanı değişti.
+
+- **`engerek.ui.WebServer`:** Hafif HTTP sunucusu. `GET /` → IDE sayfası;
+  `POST /calistir` → editör metni → `SyntaxAnalyzer.fromSource` →
+  `Interpreter.execute` → JSON çıktı (hatalar Türkçe mesajla, `{"ok":false,...}`).
+- **`src/engerek/ui/index.html`:** Tek dosyalık IDE — koyu tema (VS Code esinli),
+  marka kırmızısı `#D32F2F`, monospace editör, Çalıştır butonu, Ctrl+Enter.
+- **`Engerek.java`:** Sunucuyu başlatır ve `java.awt.Desktop` ile tarayıcıyı açar.
+- **Eski JavaFX dosyaları kaldırıldı:** `MainWindow.java`, `style.css`,
+  `scripts/javafx_path.txt`. `setup.ps1`/`run.ps1` artık JavaFX gerektirmiyor.
+- **Keyword değişikliği:** `aksihaldeeğer` → **`yoksa`** (daha okunabilir
+  else-if). Sabit `LexicalAnalyzer.YOKSA`. README/örnekler/testler güncellendi.
+
+> **Doğrulama:** 15 JUnit testi (`scripts/test.ps1`) — 2'si canlı HTTP endpoint'i
+> test eder (ephemeral port + UTF-8 Türkçe kaynak). Sunucu ayrıca curl ile
+> manuel doğrulandı (`POST /calistir` gerçek çıktı döndürür). Bu stack JavaFX'in
+> aksine geliştirme ortamında da render edilip test edilebiliyor.
+
+### Sıradaki: Faz 1
+Boolean tipi (`doğru`/`yanlış`), mantıksal operatörler (`ve`/`veya`/`değil`),
+satır numaralı hata mesajları.
 
 ---
 

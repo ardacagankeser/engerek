@@ -15,6 +15,7 @@ public class BinaryOpNode extends Node {
         SUB, // -
         MULT, // *
         DIV, // /
+        MOD, // %
         EQ, // ==
         NEQ, // !=
         LT, // <

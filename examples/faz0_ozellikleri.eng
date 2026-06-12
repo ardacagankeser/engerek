@@ -1,0 +1,26 @@
+// Faz 0 ile gelen özellikleri gösteren örnek program
+// Yorum satırları, çok-deyimli bloklar, tekli eksi ve modülo
+
+tanım toplam = 0
+tanım i = 0
+
+// for döngüsü gövdesinde artık birden fazla deyim olabilir
+için(i = 1, i < 6, i = i + 1)
+	yazdır(i)        // 1, 2, 3, 4, 5
+	toplam = toplam + i
+son
+
+yazdır("Toplam:")
+yazdır(toplam)       // 15
+
+// Modülo ile çift/tek kontrolü
+tanım sayi = 7
+eğer (sayi % 2 == 0) ise
+	yazdır("çift")
+değilse
+	yazdır("tek")    // tek
+son
+
+// Tekli eksi (negatif sayılar)
+tanım negatif = -10
+yazdır(negatif + 3)  // -7

@@ -1,6 +1,10 @@
 tanım k = 5
-eğer (k>3) ise
+eğer (k > 3) ise
+	yazdır("büyük")
 	k = k + 1
-aksi halde eğer(k>1) ise
-	k = k + 2
+yoksa (k > 1) ise
+	yazdır("orta")
+değilse
+	yazdır("küçük")
 son
+yazdır(k)

@@ -309,36 +309,28 @@ Reset task from COMPLETED back to PENDING (for re-execution).
 
 ---
 
-## Build Commands (JavaFX)
+## Build Commands (Pure JDK — no external dependencies)
 
 ### Prerequisites
-JavaFX SDK must be installed and lib folder populated:
+Only a JDK (11+) on the PATH. No JavaFX, no SDK, no native libraries.
+
+### Setup (compile + copy web resources)
 ```powershell
-# Copy JavaFX JARs to lib/ (one-time setup)
-Copy-Item "C:\javafx-sdk-17.0.18\lib\javafx.base.jar" -Destination "lib\"
-Copy-Item "C:\javafx-sdk-17.0.18\lib\javafx.controls.jar" -Destination "lib\"
-Copy-Item "C:\javafx-sdk-17.0.18\lib\javafx.graphics.jar" -Destination "lib\"
-Copy-Item "C:\javafx-sdk-17.0.18\bin\*.dll" -Destination "lib\"
+.\scripts\setup.ps1
 ```
 
-### Compile All
+### Run Application (browser-based IDE)
 ```powershell
-# turbo
-javac -encoding UTF-8 -d out -cp "src;lib\javafx.base.jar;lib\javafx.controls.jar;lib\javafx.graphics.jar" src/engerek/*.java src/engerek/ast/*.java src/engerek/ast/expressions/*.java src/engerek/ast/statements/*.java src/engerek/interpreter/*.java src/engerek/ui/*.java
+.\scripts\run.ps1            # opens http://localhost:8080 in the browser
+# optional port: .\scripts\run.ps1 9000
 ```
 
-### Run Application
+### Compile All (manual)
 ```powershell
-# turbo
-java --module-path "C:\javafx-sdk-17.0.18\lib" --add-modules javafx.controls -cp out engerek.ui.MainWindow
+javac -encoding UTF-8 -d out src/engerek/*.java src/engerek/ast/*.java src/engerek/ast/expressions/*.java src/engerek/ast/statements/*.java src/engerek/interpreter/*.java src/engerek/ui/*.java
 ```
 
-### Quick Test (Compile + Run)
+### Run Tests (JUnit)
 ```powershell
-javac -encoding UTF-8 -d out -cp "src;lib\javafx.base.jar;lib\javafx.controls.jar;lib\javafx.graphics.jar" src/engerek/ui/MainWindow.java; java --module-path "C:\javafx-sdk-17.0.18\lib" --add-modules javafx.controls -cp out engerek.ui.MainWindow
+.\scripts\test.ps1           # downloads junit standalone jar to lib/ if missing
 ```
-
-### IDE Setup Note
-IDE'de JavaFX hatalarını çözmek için lib klasörünü proje kütüphanelerine ekleyin:
-- **VS Code:** `.vscode/settings.json` içine `java.project.referencedLibraries` ekleyin
-- **IntelliJ:** File > Project Structure > Libraries > Add lib/*.jar
