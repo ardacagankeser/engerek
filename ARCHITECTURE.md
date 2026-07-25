@@ -87,6 +87,7 @@ served by the JDK's built-in HTTP server (zero external dependencies).
 **Responsibilities:**
 - Serve the IDE page (HTML/CSS/JS) over HTTP
 - Expose a `POST /calistir` endpoint that runs source code
+- Expose a `GET /health` endpoint for deployment health checks
 - Return output / Turkish error messages as JSON
 
 **May Depend On:**
@@ -100,6 +101,8 @@ served by the JDK's built-in HTTP server (zero external dependencies).
 **Files:**
 - `src/engerek/ui/WebServer.java`
 - `src/engerek/ui/index.html`
+- `Dockerfile`
+- `render.yaml`
 
 ---
 
@@ -109,7 +112,8 @@ served by the JDK's built-in HTTP server (zero external dependencies).
 
 **Responsibility:**
 - Start the WebServer (UI layer)
-- Open the IDE in the default browser
+- Read host/port/browser settings from CLI args and environment variables
+- Open the IDE in the default browser when enabled
 
 **May Depend On:**
 - UI layer

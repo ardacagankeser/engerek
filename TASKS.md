@@ -1,6 +1,6 @@
 # TASKS.md - Atomic Task Breakdown
 
-**Last Updated:** 2026-06-12
+**Last Updated:** 2026-07-25
 **Total Tasks:** 30
 **Completed:** 26
 **In Progress:** 0
@@ -12,12 +12,12 @@
 ## Faz 0 — Temeli Sağlamlaştırma (2026-06-12)
 
 Tam kapsamlı dile giden yolda zemini düzelten temel iyileştirmeler. Tümü
-`scripts/test.ps1` altındaki JUnit testleriyle doğrulanmıştır (13/13 geçer).
+`scripts/test.ps1` altındaki JUnit testleriyle doğrulanmıştır.
 
 ### Yapılanlar
 - **Çok-deyimli bloklar:** `eğer`/`iken`/`için` blokları artık tek deyimle
   sınırlı değil. Parser'a `parseBlock()` eklendi; gövdeler `son`/`değilse`/
-  `aksihaldeeğer`/EOF'a kadar deyim okur. (AST düğümleri zaten `List<Node>`
+  `yoksa`/EOF'a kadar deyim okur. (AST düğümleri zaten `List<Node>`
   tutuyordu — değişiklik yalnızca `SyntaxAnalyzer`'da.)
 - **String'den çalıştırma:** `LexicalAnalyzer`/`SyntaxAnalyzer` artık dosya
   yanında doğrudan kaynak metinden okuyabiliyor (`fromSource`, `Reader`
@@ -59,10 +59,28 @@ değişmedi — yalnızca UI katmanı değişti.
 - **Keyword değişikliği:** `aksihaldeeğer` → **`yoksa`** (daha okunabilir
   else-if). Sabit `LexicalAnalyzer.YOKSA`. README/örnekler/testler güncellendi.
 
-> **Doğrulama:** 15 JUnit testi (`scripts/test.ps1`) — 2'si canlı HTTP endpoint'i
+> **Doğrulama:** JUnit testleri (`scripts/test.ps1`) — HTTP endpoint testleri
 > test eder (ephemeral port + UTF-8 Türkçe kaynak). Sunucu ayrıca curl ile
 > manuel doğrulandı (`POST /calistir` gerçek çıktı döndürür). Bu stack JavaFX'in
 > aksine geliştirme ortamında da render edilip test edilebiliyor.
+
+### Render Free Deploy Hazırlığı (2026-07-25 — COMPLETED)
+
+Engerek'in canlı demosu için Java yorumlayıcı çekirdeği korunarak Render Free
+Web Service yolu hazırlandı. GitHub Pages kullanılmadı; çünkü Pages server-side
+Java process çalıştırmaz ve JS runtime kopyası gerektirirdi.
+
+- **Host/port ayarı:** `Engerek.java` artık CLI port argümanı, Render'ın `PORT`
+  env değişkeni ve `ENGEREK_HOST` değerini destekler. Render'da
+  `ENGEREK_HOST=0.0.0.0`, lokalde varsayılan `127.0.0.1`.
+- **Browser kontrolü:** `ENGEREK_OPEN_BROWSER=false` ile hosted ortamda
+  `Desktop.browse()` kapatılır; lokal varsayılan davranış korunur.
+- **Health endpoint:** `GET /health` → `OK`.
+- **Public endpoint limiti:** `POST /calistir` 64 KB üzeri kaynak metni Türkçe
+  hata mesajıyla reddeder.
+- **Docker deploy:** `Dockerfile`, `.dockerignore` ve `render.yaml` eklendi.
+- **README:** Render deploy rehberi, cold start notu, demo URL alanı ve GitHub
+  About/Topics önerileri eklendi.
 
 ### Sıradaki: Faz 1
 Boolean tipi (`doğru`/`yanlış`), mantıksal operatörler (`ve`/`veya`/`değil`),

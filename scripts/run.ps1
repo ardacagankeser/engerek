@@ -1,7 +1,7 @@
 # Engerek Run Script
 # Tarayici tabanli Engerek IDE'yi baslatir. JavaFX GEREKMEZ - saf JDK.
 
-$root    = Join-Path $PSScriptRoot ".."
+$root    = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $outPath = Join-Path $root "out"
 
 if (-not (Test-Path (Join-Path $outPath "engerek\Engerek.class"))) {

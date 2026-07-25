@@ -6,23 +6,29 @@ $ErrorActionPreference = "Stop"
 
 Write-Host "Engerek testleri calistiriliyor..." -ForegroundColor Cyan
 
-$root      = Join-Path $PSScriptRoot ".."
+$root      = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $srcPath   = Join-Path $root "src"
 $testPath  = Join-Path $root "test"
 $libPath   = Join-Path $root "lib"
+$toolsPath = Join-Path $root "build\tools"
 $buildPath = Join-Path $root "build\test"
-$junitJar  = Join-Path $libPath "junit-platform-console-standalone.jar"
+$legacyJUnitJar = Join-Path $libPath "junit-platform-console-standalone.jar"
+$junitJar  = Join-Path $toolsPath "junit-platform-console-standalone.jar"
 $junitVer  = "1.10.2"
 $junitUrl  = "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/$junitVer/junit-platform-console-standalone-$junitVer.jar"
 
 # JUnit jar yoksa indir
 if (-not (Test-Path $junitJar)) {
-    if (-not (Test-Path $libPath)) {
-        New-Item -Path $libPath -ItemType Directory -Force | Out-Null
+    if (-not (Test-Path $toolsPath)) {
+        New-Item -Path $toolsPath -ItemType Directory -Force | Out-Null
     }
-    Write-Host "JUnit indiriliyor ($junitVer)..." -ForegroundColor Yellow
-    Invoke-WebRequest -Uri $junitUrl -OutFile $junitJar
-    Write-Host "[OK] JUnit indirildi" -ForegroundColor Green
+    if (Test-Path $legacyJUnitJar) {
+        Copy-Item $legacyJUnitJar $junitJar -Force
+    } else {
+        Write-Host "JUnit indiriliyor ($junitVer)..." -ForegroundColor Yellow
+        Invoke-WebRequest -Uri $junitUrl -OutFile $junitJar
+        Write-Host "[OK] JUnit indirildi" -ForegroundColor Green
+    }
 }
 
 # Temiz build dizini
@@ -47,8 +53,17 @@ if ($LASTEXITCODE -ne 0) { Write-Host "[HATA] Cekirdek derlenemedi" -ForegroundC
 
 # Testleri derle
 Write-Host "Testler derleniyor..." -ForegroundColor Yellow
-javac -encoding UTF-8 -cp "$buildPath;$junitJar" -d $buildPath "$testPath\engerek\*.java"
-if ($LASTEXITCODE -ne 0) { Write-Host "[HATA] Testler derlenemedi" -ForegroundColor Red; exit 1 }
+$testCompileLog = Join-Path $buildPath "test-compile.err"
+$oldPreference = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+javac -encoding UTF-8 -cp $junitJar -d $buildPath @coreSources "$testPath\engerek\*.java" 2> $testCompileLog
+$testCompileExitCode = $LASTEXITCODE
+$ErrorActionPreference = $oldPreference
+if ($testCompileExitCode -ne 0) {
+    Write-Host "[HATA] Testler derlenemedi" -ForegroundColor Red
+    Get-Content $testCompileLog
+    exit 1
+}
 
 # Testleri calistir
 Write-Host ""

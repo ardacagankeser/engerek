@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: engerek
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: ENGEREK_HOST
+        value: 0.0.0.0
+      - key: ENGEREK_OPEN_BROWSER
+        value: false

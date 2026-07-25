@@ -19,6 +19,15 @@ import engerek.ui.WebServer;
  */
 public class WebServerTest {
 
+    private String get(int port, String path) throws Exception {
+        HttpURLConnection con =
+                (HttpURLConnection) new URL("http://localhost:" + port + path).openConnection();
+        con.setRequestMethod("GET");
+        try (InputStream in = con.getInputStream()) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
     private String post(int port, String body) throws Exception {
         HttpURLConnection con =
                 (HttpURLConnection) new URL("http://localhost:" + port + "/calistir").openConnection();
@@ -29,6 +38,19 @@ public class WebServerTest {
         }
         try (InputStream in = con.getInputStream()) {
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    @Test
+    @DisplayName("GET /health OK döndürür")
+    void healthEndpointReturnsOk() throws Exception {
+        WebServer server = new WebServer(0);
+        int port = server.start();
+        try {
+            String resp = get(port, "/health");
+            assertTrue(resp.equals("OK"), resp);
+        } finally {
+            server.stop();
         }
     }
 
@@ -55,6 +77,21 @@ public class WebServerTest {
             String resp = post(port, "yazdır(yok)");
             assertTrue(resp.contains("\"ok\":false"), resp);
             assertTrue(resp.contains("tanımlanmamış"), resp);
+        } finally {
+            server.stop();
+        }
+    }
+
+    @Test
+    @DisplayName("POST /calistir büyük kaynak gövdesini reddeder")
+    void calistirEndpointRejectsLargeBody() throws Exception {
+        WebServer server = new WebServer(0);
+        int port = server.start();
+        try {
+            String oversizedSource = "yazdır(1)\n" + " ".repeat(70 * 1024);
+            String resp = post(port, oversizedSource);
+            assertTrue(resp.contains("\"ok\":false"), resp);
+            assertTrue(resp.contains("Kod boyutu limiti"), resp);
         } finally {
             server.stop();
         }

@@ -1,0 +1,14 @@
+.git
+.agent
+.claude
+build
+out
+lib
+test
+*.class
+*.ctxt
+*.jar
+*.log
+*.war
+*.zip
+hs_err_pid*

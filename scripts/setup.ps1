@@ -8,7 +8,7 @@ Write-Host "  Engerek - Kurulum Scripti" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
-$root    = Join-Path $PSScriptRoot ".."
+$root    = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $srcPath = Join-Path $root "src"
 $outPath = Join-Path $root "out"
 
