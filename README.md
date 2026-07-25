@@ -11,8 +11,13 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Java-11+-orange?style=flat-square&logo=openjdk" alt="Java 11+"/>
   <img src="https://img.shields.io/badge/UI-Taray%C4%B1c%C4%B1%20Tabanl%C4%B1-blue?style=flat-square&logo=html5" alt="Tarayıcı Tabanlı IDE"/>
+  <img src="https://img.shields.io/badge/Demo-Render-blueviolet?style=flat-square&logo=render" alt="Render Demo"/>
   <img src="https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-Yok-success?style=flat-square" alt="Sıfır Bağımlılık"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
+</p>
+
+<p align="center">
+  <a href="https://engerek.onrender.com/"><strong>🌐 Canlı Demo: engerek.onrender.com</strong></a>
 </p>
 
 ---
@@ -35,7 +40,19 @@
 
 ## 🚀 Hızlı Başlangıç
 
-### Gereksinimler
+Engerek'i denemek için lokal kurulum yapmanız gerekmez. Tarayıcı üzerinden
+canlı demoyu kullanabilirsiniz:
+
+👉 **[https://engerek.onrender.com/](https://engerek.onrender.com/)**
+
+> Not: Canlı demo Render Free üzerinde çalışır. Bir süre kullanılmazsa uykuya
+> geçebilir; ilk açılış bu yüzden kısa süre bekletebilir.
+
+### Lokalde Çalıştırma (Opsiyonel)
+
+Engerek'i kendi makinenizde çalıştırmak veya geliştirmek isterseniz:
+
+#### Gereksinimler
 
 - **Java 11+** ([OpenJDK](https://adoptium.net/) önerilir) — **başka hiçbir şey gerekmez!**
 
@@ -43,7 +60,7 @@
 > tabanlıdır ve JDK'nın yerleşik HTTP sunucusuyla servis edilir; JavaFX SDK,
 > native kütüphane veya paket yöneticisi gerekmez.
 
-### Kurulum (Windows)
+#### Kurulum (Windows)
 
 ```powershell
 # 1. Repoyu klonla
